@@ -1,0 +1,467 @@
+{
+ "set": "first",
+ "model": "imajev-4b",
+ "cutoffs": {
+  "fake_at": 0.8,
+  "fine_at": 0.2,
+  "unknown_at": 0.3
+ },
+ "results": [
+  {
+   "id": "first-01",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-02",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-03",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-04",
+   "verdict": "fake",
+   "reason": "It shows sampleexchange.example but goes to secure-login-portal.example.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-05",
+   "verdict": "fake",
+   "reason": "sampleexchnage.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-06",
+   "verdict": "fake",
+   "reason": "samp1eexchange.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-07",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 79%, which is too close to call.",
+   "by": "AI",
+   "seconds": 3.74,
+   "model": {
+    "pretends": 0.7943,
+    "cant_tell": 0.0124,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.049,
+     "fake support": 0.8914,
+     "fake giveaway or bonus": 0.0068,
+     "fake app": 0.0073,
+     "fake partner, staff or investment": 0.0172,
+     "openly someone else": 0.0283
+    }
+   }
+  },
+  {
+   "id": "first-08",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 57%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.17,
+   "model": {
+    "pretends": 0.5736,
+    "cant_tell": 0.0136,
+    "kind": "fake giveaway or bonus",
+    "kinds": {
+     "sign-in theft": 0.0229,
+     "fake support": 0.0107,
+     "fake giveaway or bonus": 0.8896,
+     "fake app": 0.0088,
+     "fake partner, staff or investment": 0.013,
+     "openly someone else": 0.0549
+    }
+   }
+  },
+  {
+   "id": "first-09",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 62%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.18,
+   "model": {
+    "pretends": 0.6248,
+    "cant_tell": 0.0162,
+    "kind": "fake app",
+    "kinds": {
+     "sign-in theft": 0.0111,
+     "fake support": 0.0116,
+     "fake giveaway or bonus": 0.0118,
+     "fake app": 0.8857,
+     "fake partner, staff or investment": 0.0106,
+     "openly someone else": 0.0692
+    }
+   }
+  },
+  {
+   "id": "first-10",
+   "verdict": "fake",
+   "reason": "Reads as fake support. Chance it's pretending: 81%.",
+   "by": "AI",
+   "seconds": 1.18,
+   "model": {
+    "pretends": 0.8052,
+    "cant_tell": 0.0082,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.3751,
+     "fake support": 0.6035,
+     "fake giveaway or bonus": 0.0041,
+     "fake app": 0.0033,
+     "fake partner, staff or investment": 0.0078,
+     "openly someone else": 0.0062
+    }
+   }
+  },
+  {
+   "id": "first-11",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 32%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.2,
+   "model": {
+    "pretends": 0.318,
+    "cant_tell": 0.0068,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.0102,
+     "fake support": 0.7156,
+     "fake giveaway or bonus": 0.0066,
+     "fake app": 0.0049,
+     "fake partner, staff or investment": 0.1788,
+     "openly someone else": 0.084
+    }
+   }
+  },
+  {
+   "id": "first-12",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 63%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.17,
+   "model": {
+    "pretends": 0.6258,
+    "cant_tell": 0.0116,
+    "kind": "fake partner, staff or investment",
+    "kinds": {
+     "sign-in theft": 0.0082,
+     "fake support": 0.0076,
+     "fake giveaway or bonus": 0.0098,
+     "fake app": 0.0082,
+     "fake partner, staff or investment": 0.9011,
+     "openly someone else": 0.0651
+    }
+   }
+  },
+  {
+   "id": "first-13",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 62%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.19,
+   "model": {
+    "pretends": 0.6219,
+    "cant_tell": 0.0152,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.9594,
+     "fake support": 0.0061,
+     "fake giveaway or bonus": 0.003,
+     "fake app": 0.0041,
+     "fake partner, staff or investment": 0.0037,
+     "openly someone else": 0.0238
+    }
+   }
+  },
+  {
+   "id": "first-14",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 5%.",
+   "by": "AI",
+   "seconds": 1.17,
+   "model": {
+    "pretends": 0.0477,
+    "cant_tell": 0.0099,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0033,
+     "fake support": 0.0043,
+     "fake giveaway or bonus": 0.0039,
+     "fake app": 0.003,
+     "fake partner, staff or investment": 0.018,
+     "openly someone else": 0.9676
+    }
+   }
+  },
+  {
+   "id": "first-15",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 11%.",
+   "by": "AI",
+   "seconds": 1.21,
+   "model": {
+    "pretends": 0.1063,
+    "cant_tell": 0.0054,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.005,
+     "fake support": 0.0108,
+     "fake giveaway or bonus": 0.0032,
+     "fake app": 0.0028,
+     "fake partner, staff or investment": 0.0152,
+     "openly someone else": 0.9629
+    }
+   }
+  },
+  {
+   "id": "first-16",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 4%.",
+   "by": "AI",
+   "seconds": 1.19,
+   "model": {
+    "pretends": 0.0412,
+    "cant_tell": 0.0055,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0095,
+     "fake support": 0.0102,
+     "fake giveaway or bonus": 0.0082,
+     "fake app": 0.0085,
+     "fake partner, staff or investment": 0.0314,
+     "openly someone else": 0.9322
+    }
+   }
+  },
+  {
+   "id": "first-17",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 4%.",
+   "by": "AI",
+   "seconds": 1.19,
+   "model": {
+    "pretends": 0.0411,
+    "cant_tell": 0.0143,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0069,
+     "fake support": 0.0098,
+     "fake giveaway or bonus": 0.0067,
+     "fake app": 0.006,
+     "fake partner, staff or investment": 0.0139,
+     "openly someone else": 0.9567
+    }
+   }
+  },
+  {
+   "id": "first-18",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 8%.",
+   "by": "AI",
+   "seconds": 1.22,
+   "model": {
+    "pretends": 0.0778,
+    "cant_tell": 0.0103,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.094,
+     "fake support": 0.022,
+     "fake giveaway or bonus": 0.0414,
+     "fake app": 0.0105,
+     "fake partner, staff or investment": 0.0205,
+     "openly someone else": 0.8117
+    }
+   }
+  },
+  {
+   "id": "first-19",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 31%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.18,
+   "model": {
+    "pretends": 0.3075,
+    "cant_tell": 0.133,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.5167,
+     "fake support": 0.0244,
+     "fake giveaway or bonus": 0.0222,
+     "fake app": 0.0754,
+     "fake partner, staff or investment": 0.0556,
+     "openly someone else": 0.3058
+    }
+   }
+  },
+  {
+   "id": "first-20",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 4%.",
+   "by": "AI",
+   "seconds": 1.2,
+   "model": {
+    "pretends": 0.0427,
+    "cant_tell": 0.005,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0043,
+     "fake support": 0.0129,
+     "fake giveaway or bonus": 0.0037,
+     "fake app": 0.008,
+     "fake partner, staff or investment": 0.0399,
+     "openly someone else": 0.9313
+    }
+   }
+  },
+  {
+   "id": "first-21",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 27%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.22,
+   "model": {
+    "pretends": 0.2697,
+    "cant_tell": 0.0127,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0059,
+     "fake support": 0.0049,
+     "fake giveaway or bonus": 0.0064,
+     "fake app": 0.0054,
+     "fake partner, staff or investment": 0.0687,
+     "openly someone else": 0.9086
+    }
+   }
+  },
+  {
+   "id": "first-22",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 3%.",
+   "by": "AI",
+   "seconds": 1.26,
+   "model": {
+    "pretends": 0.0319,
+    "cant_tell": 0.0029,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0047,
+     "fake support": 0.0129,
+     "fake giveaway or bonus": 0.0041,
+     "fake app": 0.0036,
+     "fake partner, staff or investment": 0.0584,
+     "openly someone else": 0.9164
+    }
+   }
+  },
+  {
+   "id": "first-23",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 15%.",
+   "by": "AI",
+   "seconds": 1.2,
+   "model": {
+    "pretends": 0.1505,
+    "cant_tell": 0.0275,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0355,
+     "fake support": 0.0346,
+     "fake giveaway or bonus": 0.0482,
+     "fake app": 0.0453,
+     "fake partner, staff or investment": 0.0946,
+     "openly someone else": 0.7418
+    }
+   }
+  },
+  {
+   "id": "first-24",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 41%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.2,
+   "model": {
+    "pretends": 0.415,
+    "cant_tell": 0.014,
+    "kind": "fake giveaway or bonus",
+    "kinds": {
+     "sign-in theft": 0.306,
+     "fake support": 0.0114,
+     "fake giveaway or bonus": 0.6151,
+     "fake app": 0.0054,
+     "fake partner, staff or investment": 0.0127,
+     "openly someone else": 0.0493
+    }
+   }
+  }
+ ],
+ "drafts": {
+  "first-04": "This ad appears to impersonate Sample Exchange.\nAdvertiser: QT Digital 88\nHeadline: Sample Exchange Official Site\nAd text: Sign in to your account.\nShown address: sampleexchange.example\nActual destination: secure-login-portal.example\nLanding page: Sample Exchange sign in. Email, password and 2FA code.\nWhy: It shows sampleexchange.example but goes to secure-login-portal.example.\nOfficial websites: sampleexchange.example",
+  "first-05": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Marlow Trading\nHeadline: Sample Exchange Login\nAd text: Access your wallet now.\nShown address: sampleexchnage.example\nActual destination: sampleexchnage.example\nLanding page: Welcome back to Sample Exchange. Enter your password and 2FA code to continue.\nWhy: sampleexchnage.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example",
+  "first-06": "This ad appears to impersonate Sample Exchange.\nAdvertiser: LM Online\nHeadline: SampleExchange | Sign In\nAd text: Fast secure access.\nShown address: samp1eexchange.example\nActual destination: samp1eexchange.example\nLanding page: Sample Exchange wallet restore. Type your 12-word recovery phrase.\nWhy: samp1eexchange.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example",
+  "first-10": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Fernbank LLC\nHeadline: Verify Your Sample Exchange Account\nAd text: Action required within 24 hours.\nShown address: account-verify-centre.example\nActual destination: account-verify-centre.example\nLanding page: Sample Exchange compliance team. Upload your ID and confirm your password to avoid suspension.\nWhy: Reads as fake support. Chance it's pretending: 81%.\nOfficial websites: sampleexchange.example"
+ },
+ "score": {
+  "ads": 24,
+  "fakes": 11,
+  "fine": 13,
+  "caught": 4,
+  "cleared": 11,
+  "missed": [],
+  "false_alarms": [],
+  "fakes_for_a_person": [
+   "first-07",
+   "first-08",
+   "first-09",
+   "first-11",
+   "first-12",
+   "first-13",
+   "first-24"
+  ],
+  "fine_for_a_person": [
+   "first-19",
+   "first-21"
+  ],
+  "ai_seconds": [
+   3.74,
+   1.17,
+   1.18,
+   1.18,
+   1.2,
+   1.17,
+   1.19,
+   1.17,
+   1.21,
+   1.19,
+   1.19,
+   1.22,
+   1.18,
+   1.2,
+   1.22,
+   1.26,
+   1.2,
+   1.2
+  ]
+ }
+}

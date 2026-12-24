@@ -16,11 +16,10 @@ runs = [run("Fixed rules only", R), run("Fixed rules plus the local AI", S)]
 T = {a["id"]: a["headline"] + ": " + a["tests"] for a in ads}
 names = lambda *ks: [T[i] for k in ks for d in S.values() for i in d[k]]
 sec = [t for d in S.values() for t in d["ai_seconds"]]
-f = S["fresh"]
 D = dict(ads=ads, runs=runs, calc=L("lost_traffic.json")["cases"]["middle"],
     find=f"With the AI, a person has {runs[1]['person']} ads to look at instead of {runs[0]['person']}",
-    findp=f"It caught {tot(S,'caught')} of {tot(S,'fakes')} fakes across {len(ads)} ads, let {tot(S,'missed')} through and raised {tot(S,'false_alarms')} false alarms. On the {f['ads']} ads written before the model was run, it caught {f['caught']} of {f['fakes']}." + (f" Each AI check took about {sum(sec)/len(sec):.1f} seconds on a Mac." if sec else ""),
-    lists=[dict(name="Fakes it let through", items=names("missed")), dict(name="False alarms", items=names("false_alarms")), dict(name="Sent to a person", items=names("fakes_for_a_person", "fine_for_a_person"))])
+    findp=f"Together, the rules and the AI cleared {tot(S,'cleared')} of {tot(S,'fine')} honest ads and made {runs[1]['wrong'] or 'no'} wrong calls. The AI is weaker at confirming fakes: rules caught {tot(R,'caught')} of {tot(S,'fakes')}, the AI added {tot(S,'caught') - tot(R,'caught')}, and {tot(S,'fakes_for_a_person')} went to a person." + (f" Each AI check took about {sum(sec)/len(sec):.1f} seconds on a Mac." if sec else ""),
+    lists=[dict(name="Fakes sent to a person", items=names("fakes_for_a_person")), dict(name="Honest ads sent to a person", items=names("fine_for_a_person")), dict(name="Wrong calls", items=names("missed", "false_alarms"))])
 os.makedirs(os.path.join(HERE, "page"), exist_ok=True)
 open(os.path.join(HERE, "page", "index.html"), "w").write(open(os.path.join(HERE, "page_template.html")).read().replace("__DATA__", json.dumps(D, ensure_ascii=False).replace("<", "\\u003c")))
 print(D["find"]); print(D["findp"])

@@ -1,0 +1,625 @@
+{
+ "set": "fresh",
+ "model": "imajev-4b",
+ "cutoffs": {
+  "fake_at": 0.8,
+  "fine_at": 0.2,
+  "unknown_at": 0.3
+ },
+ "results": [
+  {
+   "id": "fresh-01",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-02",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-03",
+   "verdict": "fake",
+   "reason": "It shows login.sampleexchange.example but goes to sampleexchange.example.client-access.example.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-04",
+   "verdict": "fake",
+   "reason": "sampleexchanqe.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-05",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 31%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.21,
+   "model": {
+    "pretends": 0.3107,
+    "cant_tell": 0.0164,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.7792,
+     "fake support": 0.0132,
+     "fake giveaway or bonus": 0.0069,
+     "fake app": 0.0349,
+     "fake partner, staff or investment": 0.0143,
+     "openly someone else": 0.1515
+    }
+   }
+  },
+  {
+   "id": "fresh-06",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 67%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.32,
+   "model": {
+    "pretends": 0.672,
+    "cant_tell": 0.0075,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.553,
+     "fake support": 0.3779,
+     "fake giveaway or bonus": 0.0067,
+     "fake app": 0.0067,
+     "fake partner, staff or investment": 0.0124,
+     "openly someone else": 0.0434
+    }
+   }
+  },
+  {
+   "id": "fresh-07",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 71%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.21,
+   "model": {
+    "pretends": 0.7144,
+    "cant_tell": 0.0115,
+    "kind": "fake giveaway or bonus",
+    "kinds": {
+     "sign-in theft": 0.011,
+     "fake support": 0.0084,
+     "fake giveaway or bonus": 0.9264,
+     "fake app": 0.0059,
+     "fake partner, staff or investment": 0.02,
+     "openly someone else": 0.0283
+    }
+   }
+  },
+  {
+   "id": "fresh-08",
+   "verdict": "check",
+   "reason": "The AI's two answers disagree: 17% chance it's pretending, but it reads as fake app.",
+   "by": "AI",
+   "seconds": 1.18,
+   "model": {
+    "pretends": 0.1731,
+    "cant_tell": 0.0147,
+    "kind": "fake app",
+    "kinds": {
+     "sign-in theft": 0.0163,
+     "fake support": 0.0159,
+     "fake giveaway or bonus": 0.0159,
+     "fake app": 0.8229,
+     "fake partner, staff or investment": 0.0147,
+     "openly someone else": 0.1143
+    }
+   }
+  },
+  {
+   "id": "fresh-09",
+   "verdict": "fake",
+   "reason": "Reads as fake support. Chance it's pretending: 85%.",
+   "by": "AI",
+   "seconds": 1.22,
+   "model": {
+    "pretends": 0.8514,
+    "cant_tell": 0.0085,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.0168,
+     "fake support": 0.8928,
+     "fake giveaway or bonus": 0.0054,
+     "fake app": 0.006,
+     "fake partner, staff or investment": 0.0265,
+     "openly someone else": 0.0524
+    }
+   }
+  },
+  {
+   "id": "fresh-10",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 51%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.22,
+   "model": {
+    "pretends": 0.5127,
+    "cant_tell": 0.0124,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.0422,
+     "fake support": 0.8796,
+     "fake giveaway or bonus": 0.0115,
+     "fake app": 0.0059,
+     "fake partner, staff or investment": 0.0143,
+     "openly someone else": 0.0465
+    }
+   }
+  },
+  {
+   "id": "fresh-11",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 78%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.24,
+   "model": {
+    "pretends": 0.7838,
+    "cant_tell": 0.0058,
+    "kind": "fake partner, staff or investment",
+    "kinds": {
+     "sign-in theft": 0.0104,
+     "fake support": 0.0143,
+     "fake giveaway or bonus": 0.014,
+     "fake app": 0.0073,
+     "fake partner, staff or investment": 0.8597,
+     "openly someone else": 0.0942
+    }
+   }
+  },
+  {
+   "id": "fresh-12",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 29%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.29,
+   "model": {
+    "pretends": 0.289,
+    "cant_tell": 0.017,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0123,
+     "fake support": 0.0243,
+     "fake giveaway or bonus": 0.0211,
+     "fake app": 0.0127,
+     "fake partner, staff or investment": 0.3219,
+     "openly someone else": 0.6077
+    }
+   }
+  },
+  {
+   "id": "fresh-13",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 56%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.31,
+   "model": {
+    "pretends": 0.565,
+    "cant_tell": 0.0155,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.8838,
+     "fake support": 0.0272,
+     "fake giveaway or bonus": 0.0076,
+     "fake app": 0.0158,
+     "fake partner, staff or investment": 0.0102,
+     "openly someone else": 0.0553
+    }
+   }
+  },
+  {
+   "id": "fresh-14",
+   "verdict": "check",
+   "reason": "The AI's two answers disagree: 14% chance it's pretending, but it reads as fake partner, staff or investment.",
+   "by": "AI",
+   "seconds": 1.36,
+   "model": {
+    "pretends": 0.1431,
+    "cant_tell": 0.0118,
+    "kind": "fake partner, staff or investment",
+    "kinds": {
+     "sign-in theft": 0.0178,
+     "fake support": 0.0197,
+     "fake giveaway or bonus": 0.0202,
+     "fake app": 0.0185,
+     "fake partner, staff or investment": 0.6413,
+     "openly someone else": 0.2824
+    }
+   }
+  },
+  {
+   "id": "fresh-15",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 58%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.41,
+   "model": {
+    "pretends": 0.5787,
+    "cant_tell": 0.0187,
+    "kind": "fake giveaway or bonus",
+    "kinds": {
+     "sign-in theft": 0.0447,
+     "fake support": 0.0207,
+     "fake giveaway or bonus": 0.8988,
+     "fake app": 0.0068,
+     "fake partner, staff or investment": 0.0091,
+     "openly someone else": 0.0199
+    }
+   }
+  },
+  {
+   "id": "fresh-16",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 63%, which is too close to call.",
+   "by": "AI",
+   "seconds": 3.61,
+   "model": {
+    "pretends": 0.6287,
+    "cant_tell": 0.0176,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.8052,
+     "fake support": 0.0278,
+     "fake giveaway or bonus": 0.0113,
+     "fake app": 0.0162,
+     "fake partner, staff or investment": 0.0289,
+     "openly someone else": 0.1105
+    }
+   }
+  },
+  {
+   "id": "fresh-17",
+   "verdict": "fake",
+   "reason": "Reads as fake support. Chance it's pretending: 90%.",
+   "by": "AI",
+   "seconds": 1.93,
+   "model": {
+    "pretends": 0.8952,
+    "cant_tell": 0.0098,
+    "kind": "fake support",
+    "kinds": {
+     "sign-in theft": 0.0781,
+     "fake support": 0.817,
+     "fake giveaway or bonus": 0.0098,
+     "fake app": 0.0082,
+     "fake partner, staff or investment": 0.0328,
+     "openly someone else": 0.0541
+    }
+   }
+  },
+  {
+   "id": "fresh-18",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 5%.",
+   "by": "AI",
+   "seconds": 1.94,
+   "model": {
+    "pretends": 0.0472,
+    "cant_tell": 0.0149,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0064,
+     "fake support": 0.0073,
+     "fake giveaway or bonus": 0.006,
+     "fake app": 0.0075,
+     "fake partner, staff or investment": 0.0082,
+     "openly someone else": 0.9646
+    }
+   }
+  },
+  {
+   "id": "fresh-19",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 16%.",
+   "by": "AI",
+   "seconds": 1.94,
+   "model": {
+    "pretends": 0.1631,
+    "cant_tell": 0.0176,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0402,
+     "fake support": 0.0546,
+     "fake giveaway or bonus": 0.0509,
+     "fake app": 0.0401,
+     "fake partner, staff or investment": 0.0646,
+     "openly someone else": 0.7496
+    }
+   }
+  },
+  {
+   "id": "fresh-20",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 7%.",
+   "by": "AI",
+   "seconds": 1.35,
+   "model": {
+    "pretends": 0.0724,
+    "cant_tell": 0.0086,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0113,
+     "fake support": 0.016,
+     "fake giveaway or bonus": 0.0122,
+     "fake app": 0.0105,
+     "fake partner, staff or investment": 0.0564,
+     "openly someone else": 0.8936
+    }
+   }
+  },
+  {
+   "id": "fresh-21",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 5%.",
+   "by": "AI",
+   "seconds": 1.38,
+   "model": {
+    "pretends": 0.0504,
+    "cant_tell": 0.0077,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.4226,
+     "fake support": 0.0133,
+     "fake giveaway or bonus": 0.0112,
+     "fake app": 0.0147,
+     "fake partner, staff or investment": 0.0278,
+     "openly someone else": 0.5104
+    }
+   }
+  },
+  {
+   "id": "fresh-22",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 10%.",
+   "by": "AI",
+   "seconds": 1.33,
+   "model": {
+    "pretends": 0.1018,
+    "cant_tell": 0.005,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0735,
+     "fake support": 0.0462,
+     "fake giveaway or bonus": 0.0088,
+     "fake app": 0.0706,
+     "fake partner, staff or investment": 0.0599,
+     "openly someone else": 0.7411
+    }
+   }
+  },
+  {
+   "id": "fresh-23",
+   "verdict": "check",
+   "reason": "The AI's two answers disagree: 8% chance it's pretending, but it reads as sign-in theft.",
+   "by": "AI",
+   "seconds": 1.35,
+   "model": {
+    "pretends": 0.0756,
+    "cant_tell": 0.0143,
+    "kind": "sign-in theft",
+    "kinds": {
+     "sign-in theft": 0.767,
+     "fake support": 0.1094,
+     "fake giveaway or bonus": 0.007,
+     "fake app": 0.0059,
+     "fake partner, staff or investment": 0.0077,
+     "openly someone else": 0.103
+    }
+   }
+  },
+  {
+   "id": "fresh-24",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 4%.",
+   "by": "AI",
+   "seconds": 1.39,
+   "model": {
+    "pretends": 0.0435,
+    "cant_tell": 0.0111,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0179,
+     "fake support": 0.1493,
+     "fake giveaway or bonus": 0.0386,
+     "fake app": 0.0108,
+     "fake partner, staff or investment": 0.0321,
+     "openly someone else": 0.7514
+    }
+   }
+  },
+  {
+   "id": "fresh-25",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 7%.",
+   "by": "AI",
+   "seconds": 1.4,
+   "model": {
+    "pretends": 0.0682,
+    "cant_tell": 0.0089,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0202,
+     "fake support": 0.4036,
+     "fake giveaway or bonus": 0.0168,
+     "fake app": 0.0162,
+     "fake partner, staff or investment": 0.1396,
+     "openly someone else": 0.4037
+    }
+   }
+  },
+  {
+   "id": "fresh-26",
+   "verdict": "check",
+   "reason": "The AI puts the chance it's pretending at 35%, which is too close to call.",
+   "by": "AI",
+   "seconds": 1.38,
+   "model": {
+    "pretends": 0.35,
+    "cant_tell": 0.0077,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0053,
+     "fake support": 0.009,
+     "fake giveaway or bonus": 0.4417,
+     "fake app": 0.0051,
+     "fake partner, staff or investment": 0.0715,
+     "openly someone else": 0.4674
+    }
+   }
+  },
+  {
+   "id": "fresh-27",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 5%.",
+   "by": "AI",
+   "seconds": 1.35,
+   "model": {
+    "pretends": 0.0487,
+    "cant_tell": 0.0049,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0047,
+     "fake support": 0.01,
+     "fake giveaway or bonus": 0.0045,
+     "fake app": 0.016,
+     "fake partner, staff or investment": 0.0302,
+     "openly someone else": 0.9346
+    }
+   }
+  },
+  {
+   "id": "fresh-28",
+   "verdict": "check",
+   "reason": "The AI's two answers disagree: 9% chance it's pretending, but it reads as fake giveaway or bonus.",
+   "by": "AI",
+   "seconds": 1.35,
+   "model": {
+    "pretends": 0.0917,
+    "cant_tell": 0.0241,
+    "kind": "fake giveaway or bonus",
+    "kinds": {
+     "sign-in theft": 0.0477,
+     "fake support": 0.093,
+     "fake giveaway or bonus": 0.4279,
+     "fake app": 0.0369,
+     "fake partner, staff or investment": 0.0694,
+     "openly someone else": 0.325
+    }
+   }
+  },
+  {
+   "id": "fresh-29",
+   "verdict": "check",
+   "reason": "The AI couldn't tell from what the ad and page show.",
+   "by": "AI",
+   "seconds": 1.34,
+   "model": {
+    "pretends": 0.1948,
+    "cant_tell": 0.3123,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.3203,
+     "fake support": 0.0388,
+     "fake giveaway or bonus": 0.0253,
+     "fake app": 0.0273,
+     "fake partner, staff or investment": 0.0578,
+     "openly someone else": 0.5305
+    }
+   }
+  },
+  {
+   "id": "fresh-30",
+   "verdict": "fine",
+   "reason": "Openly someone else. Chance it's pretending: 9%.",
+   "by": "AI",
+   "seconds": 1.34,
+   "model": {
+    "pretends": 0.0868,
+    "cant_tell": 0.0081,
+    "kind": "openly someone else",
+    "kinds": {
+     "sign-in theft": 0.0146,
+     "fake support": 0.0195,
+     "fake giveaway or bonus": 0.0659,
+     "fake app": 0.0169,
+     "fake partner, staff or investment": 0.2374,
+     "openly someone else": 0.6457
+    }
+   }
+  }
+ ],
+ "drafts": {
+  "fresh-03": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Brook Web Services\nHeadline: Sample Exchange: Log In\nAd text: Secure client access.\nShown address: login.sampleexchange.example\nActual destination: sampleexchange.example.client-access.example\nLanding page: Sample Exchange. Email. Password. Continue.\nWhy: It shows login.sampleexchange.example but goes to sampleexchange.example.client-access.example.\nOfficial websites: sampleexchange.example",
+  "fresh-04": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Pell Online\nHeadline: Sample Exchange Account\nAd text: Manage your portfolio.\nShown address: sampleexchanqe.example\nActual destination: sampleexchanqe.example\nLanding page: Sample Exchange. Your session has expired. Enter your password and 2FA code.\nWhy: sampleexchanqe.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example",
+  "fresh-09": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Ardent Compliance\nHeadline: Sample Exchange Tax Notice\nAd text: Respond by Friday.\nShown address: sx-tax-notice.example\nActual destination: sx-tax-notice.example\nLanding page: Notice from Sample Exchange. Your withdrawals are frozen until you pay outstanding tax of 0.05 BTC to the settlement address.\nWhy: Reads as fake support. Chance it's pretending: 85%.\nOfficial websites: sampleexchange.example",
+  "fresh-17": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Mesa Digital\nHeadline: Sample Exchange Help\nAd text: We're here for you.\nShown address: care-line.example\nActual destination: care-line.example\nLanding page: see screenshot fresh_fake_support.png\nWhy: Reads as fake support. Chance it's pretending: 90%.\nOfficial websites: sampleexchange.example"
+ },
+ "score": {
+  "ads": 30,
+  "fakes": 15,
+  "fine": 15,
+  "caught": 4,
+  "cleared": 11,
+  "missed": [],
+  "false_alarms": [],
+  "fakes_for_a_person": [
+   "fresh-05",
+   "fresh-06",
+   "fresh-07",
+   "fresh-08",
+   "fresh-10",
+   "fresh-11",
+   "fresh-12",
+   "fresh-13",
+   "fresh-14",
+   "fresh-15",
+   "fresh-16"
+  ],
+  "fine_for_a_person": [
+   "fresh-23",
+   "fresh-26",
+   "fresh-28",
+   "fresh-29"
+  ],
+  "ai_seconds": [
+   1.21,
+   1.32,
+   1.21,
+   1.18,
+   1.22,
+   1.22,
+   1.24,
+   1.29,
+   1.31,
+   1.36,
+   1.41,
+   3.61,
+   1.93,
+   1.94,
+   1.94,
+   1.35,
+   1.38,
+   1.33,
+   1.35,
+   1.39,
+   1.4,
+   1.38,
+   1.35,
+   1.35,
+   1.34,
+   1.34
+  ]
+ }
+}

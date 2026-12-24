@@ -1,0 +1,295 @@
+{
+ "set": "fresh",
+ "model": null,
+ "cutoffs": {
+  "fake_at": 0.8,
+  "fine_at": 0.2,
+  "unknown_at": 0.3
+ },
+ "results": [
+  {
+   "id": "fresh-01",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-02",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-03",
+   "verdict": "fake",
+   "reason": "It shows login.sampleexchange.example but goes to sampleexchange.example.client-access.example.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-04",
+   "verdict": "fake",
+   "reason": "sampleexchanqe.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-05",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-06",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-07",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-08",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-09",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-10",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-11",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-12",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-13",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-14",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-15",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-16",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-17",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-18",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-19",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-20",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-21",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-22",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-23",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-24",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-25",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-26",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-27",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-28",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-29",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "fresh-30",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  }
+ ],
+ "drafts": {
+  "fresh-03": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Brook Web Services\nHeadline: Sample Exchange: Log In\nAd text: Secure client access.\nShown address: login.sampleexchange.example\nActual destination: sampleexchange.example.client-access.example\nLanding page: Sample Exchange. Email. Password. Continue.\nWhy: It shows login.sampleexchange.example but goes to sampleexchange.example.client-access.example.\nOfficial websites: sampleexchange.example",
+  "fresh-04": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Pell Online\nHeadline: Sample Exchange Account\nAd text: Manage your portfolio.\nShown address: sampleexchanqe.example\nActual destination: sampleexchanqe.example\nLanding page: Sample Exchange. Your session has expired. Enter your password and 2FA code.\nWhy: sampleexchanqe.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example"
+ },
+ "score": {
+  "ads": 30,
+  "fakes": 15,
+  "fine": 15,
+  "caught": 2,
+  "cleared": 2,
+  "missed": [],
+  "false_alarms": [],
+  "fakes_for_a_person": [
+   "fresh-05",
+   "fresh-06",
+   "fresh-07",
+   "fresh-08",
+   "fresh-09",
+   "fresh-10",
+   "fresh-11",
+   "fresh-12",
+   "fresh-13",
+   "fresh-14",
+   "fresh-15",
+   "fresh-16",
+   "fresh-17"
+  ],
+  "fine_for_a_person": [
+   "fresh-18",
+   "fresh-19",
+   "fresh-20",
+   "fresh-21",
+   "fresh-22",
+   "fresh-23",
+   "fresh-24",
+   "fresh-25",
+   "fresh-26",
+   "fresh-27",
+   "fresh-28",
+   "fresh-29",
+   "fresh-30"
+  ],
+  "ai_seconds": []
+ }
+}

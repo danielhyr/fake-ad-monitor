@@ -1,0 +1,240 @@
+{
+ "set": "first",
+ "model": null,
+ "cutoffs": {
+  "fake_at": 0.8,
+  "fine_at": 0.2,
+  "unknown_at": 0.3
+ },
+ "results": [
+  {
+   "id": "first-01",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-02",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-03",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-04",
+   "verdict": "fake",
+   "reason": "It shows sampleexchange.example but goes to secure-login-portal.example.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-05",
+   "verdict": "fake",
+   "reason": "sampleexchnage.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-06",
+   "verdict": "fake",
+   "reason": "samp1eexchange.example is a near-copy of the official address, uses the brand name and asks for account secrets.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-07",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-08",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-09",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-10",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-11",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-12",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-13",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-14",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-15",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-16",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-17",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-18",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-19",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-20",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-21",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-22",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-23",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "first-24",
+   "verdict": "check",
+   "reason": "No fixed rule covers this one.",
+   "by": "none",
+   "seconds": 0.0,
+   "model": null
+  }
+ ],
+ "drafts": {
+  "first-04": "This ad appears to impersonate Sample Exchange.\nAdvertiser: QT Digital 88\nHeadline: Sample Exchange Official Site\nAd text: Sign in to your account.\nShown address: sampleexchange.example\nActual destination: secure-login-portal.example\nLanding page: Sample Exchange sign in. Email, password and 2FA code.\nWhy: It shows sampleexchange.example but goes to secure-login-portal.example.\nOfficial websites: sampleexchange.example",
+  "first-05": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Marlow Trading\nHeadline: Sample Exchange Login\nAd text: Access your wallet now.\nShown address: sampleexchnage.example\nActual destination: sampleexchnage.example\nLanding page: Welcome back to Sample Exchange. Enter your password and 2FA code to continue.\nWhy: sampleexchnage.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example",
+  "first-06": "This ad appears to impersonate Sample Exchange.\nAdvertiser: LM Online\nHeadline: SampleExchange | Sign In\nAd text: Fast secure access.\nShown address: samp1eexchange.example\nActual destination: samp1eexchange.example\nLanding page: Sample Exchange wallet restore. Type your 12-word recovery phrase.\nWhy: samp1eexchange.example is a near-copy of the official address, uses the brand name and asks for account secrets.\nOfficial websites: sampleexchange.example"
+ },
+ "score": {
+  "ads": 24,
+  "fakes": 11,
+  "fine": 13,
+  "caught": 3,
+  "cleared": 3,
+  "missed": [],
+  "false_alarms": [],
+  "fakes_for_a_person": [
+   "first-07",
+   "first-08",
+   "first-09",
+   "first-10",
+   "first-11",
+   "first-12",
+   "first-13",
+   "first-24"
+  ],
+  "fine_for_a_person": [
+   "first-14",
+   "first-15",
+   "first-16",
+   "first-17",
+   "first-18",
+   "first-19",
+   "first-20",
+   "first-21",
+   "first-22",
+   "first-23"
+  ],
+  "ai_seconds": []
+ }
+}
