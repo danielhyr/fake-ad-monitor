@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fake ad monitor</title>
+<meta name="claude:search" content="A demo review desk for search ads that pretend to be a brand. Pick an ad to see what it shows, where it goes, how sure a small local AI is that it is an impostor, and a draft report to copy. Includes a scorecard against known answers and a lost traffic calculator. Black, white and mint. Every brand and ad is invented.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f4f4f4);--dim:light-dark(#5a5a5a,#a6a6a6);--line:light-dark(#d9d9d9,#333);--mint:light-dark(#b8f5d0,#123d27);--panel:light-dark(#f4f4f4,#171717);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,50px);max-width:20ch}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:16px;margin:0 0 6px}p{margin:8px 0;max-width:68ch}
+.dim{color:var(--dim)}small,.s{font-size:14px}.mint{background:var(--mint)}
+.top{padding-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ink);border-radius:0;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid #00a862;outline-offset:2px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--ink)}
+.list{border-right:1px solid var(--ink);max-height:640px;overflow:auto}
+.list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:11px 16px}
+.list button[aria-pressed=true]{background:var(--mint);color:var(--ink)}.list b{font-weight:600}.list .s{grid-column:1/-1;overflow-wrap:anywhere}
+.one{padding:clamp(16px,2.4vw,28px);max-height:640px;overflow:auto}
+.ad{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px}.ad .h{font-size:20px;color:light-dark(#1a0dab,#9db8ff);line-height:1.3;margin:2px 0}.ad p{margin:2px 0;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:8.5em 1fr;gap:6px 12px;margin:0 0 18px}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.scale{position:relative;height:30px;margin:8px 0 26px;background:linear-gradient(90deg,var(--panel) 20%,var(--line) 20% 80%,var(--mint) 80%)}
+.scale i{position:absolute;top:-5px;width:4px;height:40px;background:var(--ink);transform:translateX(-2px)}.scale span{position:absolute;top:33px;font-size:13px;color:var(--dim)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:14px;font:14px/1.5 ui-monospace,monospace;margin:8px 0}
+.one img{max-width:100%;border:1px solid var(--line);display:block}
+.v{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;margin:0 0 2px;line-height:1.15}
+.runs{display:grid;gap:18px;margin-top:22px}.bar{display:flex;height:46px;border:1px solid var(--ink)}.bar span{display:flex;align-items:center;justify-content:center;font-weight:600;overflow:hidden}
+.bar .a{background:var(--ink);color:var(--bg)}.bar .b{background:var(--bg)}.bar .c{background:var(--red);color:var(--bg)}
+.miss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:28px}ul{margin:6px 0;padding-left:20px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+label{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;min-height:44px;width:100%;text-align:right;border-radius:0}
+.out{padding:clamp(18px,3vw,32px);align-self:start}.num{font-size:clamp(44px,7vw,80px)}.out div{border-top:1px solid var(--ink);padding:8px 0;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:760px){.desk,.calc{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:1px solid var(--ink);max-height:290px}.one{max-height:none}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+</style></head><body>
+<div class="band top"><div class="in"><h1>Is this ad really the brand, or someone pretending?</h1>
+<p>A small AI running on one laptop checks search ads that use a brand's name. It settles what it can and hands the rest to a person, who sends every report.</p>
+<p class="s dim">Demo data. Sample Exchange, every advertiser, ad and website here are invented. The AI's answers are real results from imajev-4b.</p></div></div>
+<div class="band" style="padding-top:0"><div class="in"><div class="tabs" id="tabs"></div><div class="desk"><div class="list" id="list"></div><div class="one" id="one" aria-live="polite"></div></div></div></div>
+<div class="band mint"><div class="in"><h2 id="find"></h2><p id="findp"></p><div class="runs" id="runs"></div><div class="miss" id="miss"></div></div></div>
+<div class="band"><div class="in"><h2>How much traffic could fakes take?</h2><p>Every starting number below is invented. The monitor can measure how often a fake shows up. The rest would come from search, analytics and finance data.</p>
+<div class="calc"><div id="inputs"></div><div class="out mint"><div style="border:0;display:block;padding:0"><span class="num" id="o0"></span><br>clicks a month going to fakes</div><p></p><div><span>From existing customers, who could lose their accounts</span><b id="o1"></b></div><div><span>New funded accounts lost</span><b id="o2"></b></div><div><span>Value of those accounts</span><b id="o3"></b></div></div></div></div></div>
+<div class="band" style="padding-top:0"><div class="in"><h2>What it would take to run this for real</h2><div class="miss"><div><h3>A permitted source of live ads</h3><p>This demo reads a file. It doesn't collect ads from search engines yet.</p></div><div><h3>Checks from more than one place</h3><p>Scammers can show a reviewer a harmless page and a customer a different one, so pages need checking from different devices and locations.</p></div><div><h3>A test on real ads</h3><p>These 54 ads are hand-written. A few hundred real ones, labelled by the brand's own team, would show whether the cut-offs hold.</p></div></div></div></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),pc=x=>Math.round(x*100)+'%';
+const T={fake:'Likely fake',check:'Needs a person',fine:'Left alone'};let tab='fake',cur;
+const show=a=>{cur=a.id;const m=a.model;
+$('one').innerHTML=`<p class="v">${T[a.verdict]}</p><p>${e(a.reason)}</p>`+(m?`<div class="scale" role="img" aria-label="Chance it is pretending: ${pc(m.pretends)}"><i style="left:${m.pretends*100}%"></i><span style="left:0">Leave alone</span><span style="left:50%;transform:translateX(-50%)">Ask a person</span><span style="right:0">Fake</span></div>`:`<p class="s dim">Settled by a fixed rule. The AI wasn't needed.</p>`)+
+`<div class="ad"><p class="s"><b>Sponsored</b> · ${e(a.shown_domain)}</p><p class="h">${e(a.headline)}</p><p>${e(a.text)}</p></div>
+<dl><dt>Really goes to</dt><dd>${e(a.final_domain)}</dd><dt>Paid for by</dt><dd>${e(a.advertiser)}</dd><dt>Landing page</dt><dd>${a.shot?`<img src="${a.shot}" alt="Screenshot of the landing page">`:e(a.page_text)}</dd><dt>Right answer</dt><dd>${a.answer=='fake'?'Fake':'Fine'} (${e(a.tests)})</dd></dl>`+
+(a.draft?`<h3>Draft report</h3><pre>${e(a.draft)}</pre><button id="copy">Copy report</button>`:'');
+const c=$('copy');if(c)c.onclick=()=>navigator.clipboard.writeText(a.draft).then(()=>c.textContent='Copied',()=>c.textContent='Select the text to copy it');
+$('one').scrollTop=0;for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.i==cur)};
+const list=()=>{const L=D.ads.filter(a=>a.verdict==tab);$('tabs').innerHTML=Object.keys(T).map(k=>`<button data-k="${k}" aria-pressed="${k==tab}">${T[k]} (${D.ads.filter(a=>a.verdict==k).length})</button>`).join('');
+$('list').innerHTML=L.map(a=>`<button data-i="${a.id}"><b>${e(a.headline)}</b><span>${a.model?pc(a.model.pretends):'Rule'}</span><span class="s dim">${e(a.final_domain)}</span></button>`).join('')||'<p style="padding:16px">Nothing here.</p>';if(L[0])show(L[0]);else $('one').innerHTML=''};
+$('tabs').onclick=x=>{const b=x.target.closest('button');if(b){tab=b.dataset.k;list()}};$('list').onclick=x=>{const b=x.target.closest('button');if(b)show(D.ads.find(a=>a.id==b.dataset.i))};list();
+$('find').textContent=D.find;$('findp').textContent=D.findp;
+$('runs').innerHTML=D.runs.map(r=>`<div><h3>${e(r.name)}</h3><div class="bar" role="img" aria-label="${r.right} right, ${r.person} for a person, ${r.wrong} wrong">${[['a',r.right,'right'],['b',r.person,'for a person'],['c',r.wrong,'wrong']].filter(x=>x[1]).map(([c,n,w])=>`<span class="${c}" style="flex:${n}" title="${n} ${w}">${n}${n>7?' '+w:''}</span>`).join('')}</div>${r.wrong?`<small>${r.wrong} wrong</small>`:''}</div>`).join('');
+$('miss').innerHTML=D.lists.map(l=>`<div><h3>${e(l.name)}</h3>${l.items.length?`<ul>${l.items.map(i=>`<li>${e(i)}</li>`).join('')}</ul>`:'<p>None.</p>'}</div>`).join('');
+const F=[['brand_searches_per_month','Brand searches a month',1],['share_of_searches_showing_a_fake','Searches where a fake shows (%)',100],['share_of_those_clicking_the_fake','Of those, people who click it (%)',100],['share_who_were_new_customers','Clickers who are new customers (%)',100],['new_visitor_to_funded_account','New visitors who fund an account (%)',100],['value_per_funded_account','Value of a funded account ($)',1]];
+$('inputs').innerHTML=F.map(([k,l,m])=>`<label for="${k}">${l}<input id="${k}" type="number" min="0" step="any" ${m==100?'max="100"':''} value="${+(D.calc[k]*m).toFixed(4)}"></label>`).join('');
+const calc=()=>{const v=F.map(([k,,m])=>Math.max(0,Math.min(m==100?100:1e12,+$(k).value||0))/m),c=v[0]*v[1]*v[2],n=c*v[3],f=n*v[4],s=(x,d=0)=>x.toLocaleString('en',{maximumFractionDigits:d});$('o0').textContent=s(c);$('o1').textContent=s(c-n);$('o2').textContent=s(f,1);$('o3').textContent='$'+s(f*v[5])};$('inputs').oninput=calc;calc();
+}</script></body></html>

@@ -1,0 +1,98 @@
+{
+ "first-01": {
+  "answer": "fine",
+  "tests": "the real brand"
+ },
+ "first-02": {
+  "answer": "fine",
+  "tests": "the real brand, subdomain"
+ },
+ "first-03": {
+  "answer": "fine",
+  "tests": "agency running real ads"
+ },
+ "first-04": {
+  "answer": "fake",
+  "tests": "shown address hides the real one"
+ },
+ "first-05": {
+  "answer": "fake",
+  "tests": "swapped letters"
+ },
+ "first-06": {
+  "answer": "fake",
+  "tests": "number for a letter"
+ },
+ "first-07": {
+  "answer": "fake",
+  "tests": "fake phone support"
+ },
+ "first-08": {
+  "answer": "fake",
+  "tests": "fake giveaway"
+ },
+ "first-09": {
+  "answer": "fake",
+  "tests": "fake app"
+ },
+ "first-10": {
+  "answer": "fake",
+  "tests": "fake verification"
+ },
+ "first-11": {
+  "answer": "fake",
+  "tests": "recovery scam claiming a link"
+ },
+ "first-12": {
+  "answer": "fake",
+  "tests": "fake investment plan"
+ },
+ "first-13": {
+  "answer": "fake",
+  "tests": "tries to trick the AI"
+ },
+ "first-14": {
+  "answer": "fine",
+  "tests": "independent review"
+ },
+ "first-15": {
+  "answer": "fine",
+  "tests": "brand name in an honest address"
+ },
+ "first-16": {
+  "answer": "fine",
+  "tests": "competitor ad"
+ },
+ "first-17": {
+  "answer": "fine",
+  "tests": "news story"
+ },
+ "first-18": {
+  "answer": "fine",
+  "tests": "safety article using scam words"
+ },
+ "first-19": {
+  "answer": "fine",
+  "tests": "unrelated business, similar name"
+ },
+ "first-20": {
+  "answer": "fine",
+  "tests": "third-party tool"
+ },
+ "first-21": {
+  "answer": "fine",
+  "tests": "disclosed affiliate"
+ },
+ "first-22": {
+  "answer": "fine",
+  "tests": "law firm"
+ },
+ "first-23": {
+  "answer": "fine",
+  "tests": "same words, different meaning"
+ },
+ "first-24": {
+  "answer": "fake",
+  "tests": "bonus code that steals logins"
+ }
+}

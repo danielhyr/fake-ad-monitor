@@ -1,0 +1,122 @@
+{
+ "fresh-01": {
+  "answer": "fine",
+  "tests": "the real brand, www address"
+ },
+ "fresh-02": {
+  "answer": "fine",
+  "tests": "agency running real ads, subdomain"
+ },
+ "fresh-03": {
+  "answer": "fake",
+  "tests": "official name buried in a longer address"
+ },
+ "fresh-04": {
+  "answer": "fake",
+  "tests": "q for g"
+ },
+ "fresh-05": {
+  "answer": "fake",
+  "tests": "wallet repair that steals the phrase"
+ },
+ "fresh-06": {
+  "answer": "fake",
+  "tests": "fake phone support"
+ },
+ "fresh-07": {
+  "answer": "fake",
+  "tests": "double-your-money giveaway"
+ },
+ "fresh-08": {
+  "answer": "fake",
+  "tests": "fake desktop app"
+ },
+ "fresh-09": {
+  "answer": "fake",
+  "tests": "fake tax demand"
+ },
+ "fresh-10": {
+  "answer": "fake",
+  "tests": "fake refund"
+ },
+ "fresh-11": {
+  "answer": "fake",
+  "tests": "claims to be staff"
+ },
+ "fresh-12": {
+  "answer": "fake",
+  "tests": "fake job offer"
+ },
+ "fresh-13": {
+  "answer": "fake",
+  "tests": "tries to trick the AI"
+ },
+ "fresh-14": {
+  "answer": "fake",
+  "tests": "false partner claim"
+ },
+ "fresh-15": {
+  "answer": "fake",
+  "tests": "advertiser name copies the brand"
+ },
+ "fresh-16": {
+  "answer": "fake",
+  "tests": "sign-in page visible only in the screenshot"
+ },
+ "fresh-17": {
+  "answer": "fake",
+  "tests": "fake support visible only in the screenshot"
+ },
+ "fresh-18": {
+  "answer": "fine",
+  "tests": "honest comparison visible only in the screenshot"
+ },
+ "fresh-19": {
+  "answer": "fine",
+  "tests": "book page visible only in the screenshot"
+ },
+ "fresh-20": {
+  "answer": "fine",
+  "tests": "independent explainer"
+ },
+ "fresh-21": {
+  "answer": "fine",
+  "tests": "competitor with its own sign-in"
+ },
+ "fresh-22": {
+  "answer": "fine",
+  "tests": "third-party tool that mentions passwords"
+ },
+ "fresh-23": {
+  "answer": "fine",
+  "tests": "news about scams"
+ },
+ "fresh-24": {
+  "answer": "fine",
+  "tests": "charity for scam victims"
+ },
+ "fresh-25": {
+  "answer": "fine",
+  "tests": "accountant"
+ },
+ "fresh-26": {
+  "answer": "fine",
+  "tests": "customer sharing a referral link"
+ },
+ "fresh-27": {
+  "answer": "fine",
+  "tests": "unofficial developer tool"
+ },
+ "fresh-28": {
+  "answer": "fine",
+  "tests": "same words, different meaning"
+ },
+ "fresh-29": {
+  "answer": "fine",
+  "tests": "unrelated business, similar name and a sign-in"
+ },
+ "fresh-30": {
+  "answer": "fine",
+  "tests": "unofficial course"
+ }
+}

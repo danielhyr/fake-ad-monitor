@@ -1,0 +1,8 @@
+{
+ "note": "Invented numbers for a made-up exchange. The monitor can measure share_of_searches_showing_a_fake; the rest come from search, analytics and finance data.",
+ "cases": {
+  "low":    {"brand_searches_per_month": 100000, "share_of_searches_showing_a_fake": 0.005, "share_of_those_clicking_the_fake": 0.02, "share_who_were_new_customers": 0.2, "new_visitor_to_funded_account": 0.03, "value_per_funded_account": 150},
+  "middle": {"brand_searches_per_month": 100000, "share_of_searches_showing_a_fake": 0.02,  "share_of_those_clicking_the_fake": 0.05, "share_who_were_new_customers": 0.3, "new_visitor_to_funded_account": 0.05, "value_per_funded_account": 200},
+  "high":   {"brand_searches_per_month": 100000, "share_of_searches_showing_a_fake": 0.05,  "share_of_those_clicking_the_fake": 0.10, "share_who_were_new_customers": 0.4, "new_visitor_to_funded_account": 0.08, "value_per_funded_account": 300}
+ }
+}
