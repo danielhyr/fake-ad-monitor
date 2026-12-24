@@ -2,6 +2,12 @@
 
 Finds search ads pretending to be a brand, using an AI that runs on your own computer. Every brand, advertiser, ad and website in the demo is invented.
 
+## Why marketing should care
+
+Fake ads put customers at risk, and they can also take clicks from the brand's own campaigns. Both show up on the same searches, so someone looking for the brand can click the fake instead of the real ad. That can make brand campaigns look weaker than they are, with nothing in the ad reports to say why.
+
+This demo doesn't measure that effect. The calculator below gives a rough way to size it.
+
 ![The review desk: a list of ads on the left, and on the right one ad the AI rates 90% likely to be pretending, with its landing page](docs/review.png)
 
 ## Result
