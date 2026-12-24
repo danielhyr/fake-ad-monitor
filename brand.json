@@ -1,5 +1,6 @@
 {
  "name": "Sample Exchange",
  "domains": ["sampleexchange.example"],
+ "known_sites": [],
  "model_url": "http://127.0.0.1:8765/v1/systemone"
 }

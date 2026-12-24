@@ -1,5 +1,5 @@
 """Checks the plumbing with a stand-in server. It says nothing about how good the model is."""
-import http.server, json, threading, unittest
+import http.server, json, tempfile, threading, unittest
 import lost_traffic, monitor
 
 REPLY = {}
@@ -53,6 +53,29 @@ class T(unittest.TestCase):
         reply(.95); monitor.ask(self.shot, self.brand)
         self.assertTrue(REPLY["sent"]["images"][0].startswith("data:image/png;base64,"))
         self.assertNotIn("screenshot", json.dumps(REPLY["sent"]["state"])); self.assertNotIn('"id"', json.dumps(REPLY["sent"]))
+
+    def test_lists(self):
+        ad = {**self.ad, "shown_domain": "partner.example", "final_domain": "go.partner.example"}
+        self.assertIsNone(monitor.rules(ad, self.brand))
+        b = {**self.brand, "known_sites": ["partner.example"]}
+        self.assertEqual(monitor.rules(ad, b)[0], "fine")
+        self.assertIsNone(monitor.rules({**ad, "final_domain": "notpartner.example"}, b))
+        self.assertEqual(monitor.rules({**ad, "shown_domain": "sampleexchange.example"}, b)[0], "fake")
+
+    def test_country_addresses(self):
+        b = {**self.brand, "domains": ["sampleexchange.co.uk"]}
+        ad = {**self.ad, "page_text": "Sample Exchange. Enter your password."}
+        self.assertIsNone(monitor.rules({**ad, "shown_domain": "rival.co.uk", "final_domain": "rival.co.uk"}, b))
+        self.assertEqual(monitor.rules({**ad, "shown_domain": "sampleexchnage.co.uk", "final_domain": "sampleexchnage.co.uk"}, b)[0], "fake")
+
+    def test_own_ads_file(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+            json.dump([{"headline": "A", "shown_domain": "https://A.example/x?y=1", "final_domain": "b.example"}], f); f.flush()
+            ad = monitor.load_ads(f.name)[0]
+            self.assertEqual((ad["id"], ad["shown_domain"], ad["page_text"]), ("ad-01", "a.example", ""))
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+            json.dump([{"headline": "A"}], f); f.flush()
+            with self.assertRaises(SystemExit): monitor.load_ads(f.name)
 
     def test_estimate(self):
         r = lost_traffic.estimate({"brand_searches_per_month": 1000, "share_of_searches_showing_a_fake": .1, "share_of_those_clicking_the_fake": .5, "share_who_were_new_customers": .4, "new_visitor_to_funded_account": .5, "value_per_funded_account": 10})

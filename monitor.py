@@ -4,9 +4,10 @@
   python3 monitor.py --set first --score        the original 24 ads
   python3 monitor.py --set fresh --score        30 ads written before the model was ever run
   python3 monitor.py --set fresh --rules-only --score
+  python3 monitor.py --ads my_ads.json          your own ads, for the brand in brand.json
 Nothing is reported to anyone automatically. It drafts reports for a person to send.
 """
-import argparse, base64, html, json, os, re, time, urllib.request
+import argparse, base64, json, os, re, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SECRETS = re.compile(r"password|2fa|recovery phrase|seed phrase|12-word|connect your wallet|connect to your computer", re.I)
@@ -44,8 +45,20 @@ def distance(a, b):
     return d[-1][-1]
 
 
+def listed(domain, sites):
+    return any(domain == s or domain.endswith("." + s) for s in sites)
+
+
 def official(domain, brand):
-    return any(domain == o or domain.endswith("." + o) for o in brand["domains"])
+    return listed(domain, brand["domains"])
+
+
+def site_name(domain):
+    """sampleexchange.example -> sampleexchange, and sampleexchange.co.uk -> sampleexchange."""
+    parts = domain.split(".")
+    if len(parts) > 2 and parts[-2] in ("co", "com", "org", "net", "gov", "ac"):
+        return parts[-3]
+    return parts[-2] if len(parts) > 1 else domain
 
 
 def rules(ad, brand):
@@ -55,8 +68,9 @@ def rules(ad, brand):
         return "fine", "It goes to an official website."
     if official(shown, brand):
         return "fake", f"It shows {shown} but goes to {final}."
-    label = final.split(".")[-2]
-    close = min(distance(label, o.split(".")[-2]) for o in brand["domains"])
+    if listed(final, brand.get("known_sites", [])):
+        return "fine", "It goes to a site on your known list."
+    close = min(distance(site_name(final), site_name(o)) for o in brand["domains"])
     names_brand = brand["name"].lower().replace(" ", "") in (ad["headline"] + ad["page_text"]).lower().replace(" ", "")
     if close <= 2 and names_brand and SECRETS.search(ad["page_text"]):
         return "fake", f"{final} is a near-copy of the official address, uses the brand name and asks for account secrets."
@@ -79,6 +93,9 @@ def ask(ad, brand):
                "kinds": {k: round(float(v), 4) for k, v in a["kind"]["probabilities"].items()}}
         if not 0 <= p <= 1 or kind not in KINDS:
             raise ValueError("answer out of range")
+    except urllib.error.URLError as e:
+        why = f"error {e.code}" if isinstance(e, urllib.error.HTTPError) else "is it running?"
+        return "check", f"The AI couldn't be reached ({why}).", None
     except Exception as e:
         return "check", f"The AI didn't give a usable answer ({type(e).__name__}).", None
     pct = f"{p:.0%}"
@@ -127,18 +144,52 @@ Why: {r["reason"]}
 Official websites: {", ".join(brand["domains"])}"""
 
 
+def load_ads(path):
+    """Reads an ads file, accepts full links as addresses, and stops with a clear message if something needed is missing."""
+    with open(path) as f:
+        ads = json.load(f)
+    for i, ad in enumerate(ads, 1):
+        missing = [k for k in ("headline", "shown_domain", "final_domain") if not ad.get(k)]
+        if missing:
+            raise SystemExit(f"Ad {i} in {path} is missing: {', '.join(missing)}")
+        for k in ("shown_domain", "final_domain"):
+            ad[k] = re.sub(r"^[a-z]+://", "", ad[k].strip().lower()).split("/")[0].split("?")[0].split(":")[0]
+        for k in ("advertiser", "text", "page_text"):
+            ad.setdefault(k, "")
+        ad.setdefault("id", f"ad-{i:02}")
+    if len({ad["id"] for ad in ads}) != len(ads):
+        raise SystemExit(f"Two ads in {path} have the same id")
+    return ads
+
+
+def review(ads, res, drafts, brand):
+    """The list a person works through: unsure ads first, then likely fakes with a draft report, then the rest."""
+    by, out = {r["id"]: r for r in res}, [f"# Ads using the name {brand['name']}", "", "Nothing has been reported. A person decides what to send."]
+    for v, title in (("check", "Needs a person"), ("fake", "Likely fake"), ("fine", "Left alone")):
+        group = [a for a in ads if by[a["id"]]["verdict"] == v]
+        out += ["", f"## {title} ({len(group)})"]
+        for a in group:
+            out += ["", f"**{a['headline']}** ({a['id']})", "", f"- Goes to: {a['final_domain']}", f"- Why: {by[a['id']]['reason']}"]
+            if a["id"] in drafts:
+                out += ["", "```text", drafts[a["id"]].replace("```", ""), "```"]
+    return "\n".join(out) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("first", "fresh"), default="first"); ap.add_argument("--rules-only", action="store_true")
+    ap.add_argument("--set", choices=("first", "fresh"), default="first"); ap.add_argument("--ads", help="your own ads file, instead of --set"); ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--score", action="store_true"); ap.add_argument("--out", default=os.path.join(HERE, "results"))
     a = ap.parse_args()
+    if a.ads and a.score:
+        ap.error("--score needs an answer file, which only the demo sets have")
     load = lambda f: json.load(open(os.path.join(HERE, f)))
-    ads, brand = load(f"ads_{a.set}.json"), load("brand.json")
+    ads, brand = load_ads(a.ads or os.path.join(HERE, f"ads_{a.set}.json")), load("brand.json")
     os.makedirs(a.out, exist_ok=True)
-    name = a.set + ("_rules_only" if a.rules_only else "_imajev")
+    group = os.path.splitext(os.path.basename(a.ads))[0] if a.ads else a.set
+    name = group + ("_rules_only" if a.rules_only else "_imajev")
     print(name)
     res = check(ads, brand, not a.rules_only); by = {r["id"]: r for r in res}
-    out = {"set": a.set, "model": None if a.rules_only else "imajev-4b", "cutoffs": {"fake_at": FAKE_AT, "fine_at": FINE_AT, "unknown_at": UNKNOWN_AT}, "results": res,
+    out = {"set": group, "model": None if a.rules_only else "imajev-4b", "cutoffs": {"fake_at": FAKE_AT, "fine_at": FINE_AT, "unknown_at": UNKNOWN_AT}, "results": res,
            "drafts": {ad["id"]: draft(ad, by[ad["id"]], brand) for ad in ads if by[ad["id"]]["verdict"] == "fake"}}
     n = lambda v: sum(r["verdict"] == v for r in res)
     print(f"{n('fake')} likely fake, {n('check')} for a person, {n('fine')} left alone")
@@ -148,6 +199,8 @@ def main():
         for lab in ("missed", "false_alarms", "fakes_for_a_person", "fine_for_a_person"):
             for i in s[lab]: print(f"  {lab.replace('_', ' ')}: {i} ({key[i]['tests']})")
     json.dump(out, open(os.path.join(a.out, name + ".json"), "w"), indent=1)
+    open(os.path.join(a.out, name + ".md"), "w").write(review(ads, res, out["drafts"], brand))
+    print(f"Review list: {os.path.join(a.out, name + '.md')}")
 
 
 if __name__ == "__main__":

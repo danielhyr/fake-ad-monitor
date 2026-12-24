@@ -1,0 +1,18 @@
+[
+ {
+  "advertiser": "Kestrel Online",
+  "headline": "Sample Exchange Login",
+  "text": "Sign in to your account.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "https://kestrel-access.example/signin",
+  "page_text": "Sample Exchange. Enter your email and password."
+ },
+ {
+  "advertiser": "Fee Finder",
+  "headline": "Sample Exchange Fees Compared",
+  "text": "See all fees in one table.",
+  "shown_domain": "feefinder.example",
+  "final_domain": "feefinder.example",
+  "page_text": "Fee Finder compares trading fees. We are independent."
+ }
+]

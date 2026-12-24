@@ -1,14 +1,51 @@
 # Fake ad monitor (demo)
 
-Finds search ads pretending to be a brand, using an AI that runs on your own computer. Every brand, advertiser, ad and website in the demo is invented.
+People search for a brand, and a scammer pays for an ad that looks like it. This tool reads a file of search ads that use your brand's name and sorts them into three groups:
+
+- **Likely fake:** with a draft report ready for someone to send.
+- **Needs a person:** the tool isn't sure.
+- **Left alone:** reviews, news, competitors and your own ads.
+
+It never reports anything itself. It covers search ads only, and it **doesn't collect ads yet**: you give it a file. Every brand, advertiser, ad and website in this repo is invented.
+
+![The review desk: a list of ads on the left, and on the right one ad the AI rates 90% likely to be pretending, with its landing page](docs/review.png)
 
 ## Why marketing should care
 
 Fake ads put customers at risk, and they can also take clicks from the brand's own campaigns. Both show up on the same searches, so someone looking for the brand can click the fake instead of the real ad. That can make brand campaigns look weaker than they are, with nothing in the ad reports to say why.
 
-This demo doesn't measure that effect. The calculator below gives a rough way to size it.
+This demo doesn't measure that effect. The [calculator](#lost-traffic) below gives a rough way to size it.
 
-![The review desk: a list of ads on the left, and on the right one ad the AI rates 90% likely to be pretending, with its landing page](docs/review.png)
+## How it works
+
+Each ad goes through these steps in order, and stops at the first one that settles it.
+
+| Step | What it checks | Result |
+|---|---|---|
+| 1. Your real sites | Does the ad go to one of your official websites? | Left alone |
+| 2. False address | Does it show your address but go somewhere else? | Likely fake |
+| 3. Known sites | Does it go to a partner, affiliate or competitor you've listed? | Left alone |
+| 4. Near-copy | Is the address within two typos of yours, on a page that uses your name and asks for a password, 2FA code, recovery phrase or similar? | Likely fake |
+| 5. Local AI | Is the ad or its page pretending to be you? | Any of the three |
+
+Steps 1 to 4 are plain code. Only what's left reaches the AI.
+
+**Example.** An ad says "Sample Exchange Help" and goes to `care-line.example`. That isn't an official site, a known site or a near-copy, so the rules can't settle it. The AI looks at a screenshot of the page, sees "Sample Exchange Support" and "our agent will connect to your computer", and rates it 90% likely to be pretending. It goes to "Likely fake" with a draft report.
+
+### Isn't a list of real sites enough?
+
+It does the first pass, but "not our site" doesn't mean "scam". Competitors, affiliates, review sites, news stories and unrelated companies with a similar name can all show up on the same search. Report all of those and you'd be reporting honest businesses, maybe including your own partners.
+
+### What the AI adds, and when to skip it
+
+The AI, [imajev-4b](https://huggingface.co/mohit67890/imajev-4b), runs on your own computer. It doesn't write text. It answers two set questions with a probability:
+
+1. Is this ad pretending to be the brand?
+2. What kind of ad is it: sign-in theft, fake support, a fake giveaway, a fake app, a fake partner, or openly someone else?
+
+At 80% or more it's likely fake, and at 20% or less it's left alone. An ad goes to a person if it lands in between, if the two answers disagree, if the AI can't tell, or if anything breaks.
+
+**If you only see a few unknown ads a day, you don't need the AI.** Run it with `--rules-only` and have a person check the rest. The AI helps when there are too many to read.
 
 ## Result
 
@@ -22,7 +59,7 @@ This demo doesn't measure that effect. The calculator below gives a rough way to
 - **The second question matters.** Two fakes scored under 20% on "is it pretending?" and would have been let through. They went to a person because the AI also labelled them as scams.
 - **Fast enough on a laptop.** About 1.4 seconds per AI check on an M3 Max MacBook Pro, with no per-check fee.
 
-Each set was run once, with the ads, answers and cut-offs fixed beforehand. The raw answers are in `results/`.
+Each set was run once, with the ads, answers and cut-offs fixed beforehand. Both sets are small and hand-written, so this is a demo result, not proof of real-world accuracy. A second run gave the same decision on every ad. The raw answers are in `results/`.
 
 ![Bars showing 44 ads left for a person with rules only and 24 with the AI, and the list of ads sent to a person](docs/score.png)
 
@@ -30,44 +67,92 @@ An ad the AI wasn't sure about:
 
 ![A fake desktop app ad sent to a person because the AI's two answers disagree](docs/person.png)
 
-## Run it
+## Try the demo
 
-1. In one Terminal window, run `./start_model.sh`. The first run downloads about 10 GB to `~/models/imajev`.
-2. In a second window, run:
+You need Python 3. With no AI and nothing to install:
+
+```bash
+git clone https://github.com/danielhyr/fake-ad-monitor
+cd fake-ad-monitor
+python3 monitor.py --set fresh --rules-only --score
+```
+
+To add the AI, you need a Mac with Apple silicon, Python 3.11 to 3.13 and about 10 GB of disk space. It was tested on an M3 Max with 64 GB of memory.
+
+1. In one Terminal window, run `bash start_model.sh`. The first run downloads the model to `~/models/imajev`. Leave the window open.
+2. Wait until <http://127.0.0.1:8765/v1/models> opens in your browser. After the first run, that takes about 15 seconds. Then open a second window in the same folder and run:
 
    ```bash
    python3 monitor.py --set first --score
    python3 monitor.py --set fresh --score
-   python3 lost_traffic.py
    ```
 
-`python3 build_page.py` turns the results into the page in the screenshots, `page/index.html`.
+3. Run `python3 build_page.py`, then open `page/index.html` to see the page in the screenshots.
 
-Add `--rules-only` to see what the fixed rules do with no AI. `python3 test_monitor.py` checks the plumbing.
+`first` and `fresh` are two sets of invented ads with known answers, 24 and 30 ads. `--score` compares the results with those answers, which the AI never sees. Your run replaces the saved files in `results/`, so add `--out some-folder` to keep them. `fresh` was written before the model was ever run.
 
-## How it decides
+## Use it on your own brand
 
-1. **Fixed rules** settle the certain cases: official websites, ads that show the real address but go elsewhere, and near-copies of the address that ask for logins.
-2. **The local AI**, [imajev-4b](https://huggingface.co/mohit67890/imajev-4b), answers two questions about the rest: is this ad pretending to be the brand, and what kind of ad is it? It gives a probability for each answer instead of writing text. It can also read a screenshot of the landing page.
-3. **A person** gets anything between 20% and 80%, anything the AI can't tell, any case where its two answers disagree, and any error. A person also sends every report.
+**1. Describe your brand** in `brand.json`:
 
-The cut-offs were set before the model was run.
+```json
+{
+ "name": "Your Brand",
+ "domains": ["yourbrand.com"],
+ "known_sites": ["your-affiliate.com", "a-competitor.com"],
+ "model_url": "http://127.0.0.1:8765/v1/systemone"
+}
+```
 
-## The two ad sets
+Subdomains are included, so `yourbrand.com` also covers `help.yourbrand.com`. Everything on a known site is left alone, so don't list places where anyone can make a page, such as free website builders.
 
-- `first`: the original 24 ads, 11 fake and 13 fine.
-- `fresh`: 30 more, 15 fake and 15 fine, written before the model was run. Four can only be judged from a screenshot.
+**2. Put the ads in a file.** Copy `my_ads.example.json` to `my_ads.json` and add one entry per ad:
 
-The AI never sees the answer files. Both sets are small and hand-written, so treat a score as a demo result, not proof of real-world accuracy.
+| Field | What to put | Needed? |
+|---|---|---|
+| `headline` | The ad's headline | Yes |
+| `shown_domain` | The address the ad shows | Yes |
+| `final_domain` | Where you actually end up | Yes |
+| `text` | The ad's description | Helps |
+| `advertiser` | Who paid for it | Helps |
+| `page_text` | The words on the landing page | Helps a lot |
+| `screenshot` | File name of a PNG saved in `pages/` | Optional |
+
+Without `page_text` or a screenshot, the AI has only the ad to go on. Don't open a suspicious page on your everyday computer.
+
+**3. Run it:**
+
+```bash
+python3 monitor.py --ads my_ads.json
+```
+
+Add `--rules-only` to skip the AI. If the AI isn't running, every ad it should have judged goes to a person, with a note saying the AI can't be reached.
+
+**4. Work through the review list** in `results/my_ads_imajev.md`. Start with "Needs a person", then check each "Likely fake" before you send its draft report to the ad platform. If an honest site keeps coming up, add it to `known_sites`.
+
+## What a team would need to run it for real
+
+- **Live ads.** This is the biggest gap. It needs a permitted source of ads and landing pages, checked in each country.
+- **An owner.** Someone, probably in fraud or legal, has to review the list each day and send the reports.
+- **A test on real ads.** Use past scams and honest ads your team has labelled, and set the cut-offs from those.
+- **Checks from different places.** Scammers may show a reviewer a harmless page and a customer a different one.
+- **Other languages.** The model is English only.
 
 ## Lost traffic
 
-`lost_traffic.py` turns six inputs in `lost_traffic.json` into a low, middle and high estimate. All six are invented. The monitor can measure how often a fake shows up; the rest have to come from the company's own data.
+`python3 lost_traffic.py` turns six numbers in `lost_traffic.json` into a low, middle and high estimate: brand searches, how often a fake shows, how many people click it, how many were new customers, how many would have funded an account, and what an account is worth. **All six are invented**, so replace them before quoting a result.
 
 ![Calculator with six inputs and the clicks and accounts lost](docs/traffic.png)
 
-## What it doesn't do yet
+## Files
 
-- **Collect live ads.** Real use needs a permitted source of ads and landing pages.
-- **See hidden pages.** Scammers may show a reviewer a harmless page and a customer a different one.
-- **Read other languages.** The model is English only.
+| File | What it does |
+|---|---|
+| `monitor.py` | The rules, the AI questions and the review list |
+| `brand.json` | Your brand, official sites and known sites |
+| `my_ads.example.json` | Two example ads to copy |
+| `start_model.sh` | Installs and runs the AI |
+| `lost_traffic.py` | The estimate |
+| `build_page.py` | Builds the demo page |
+| `make_ads.py` | Writes the demo ads and their answers |
+| `test_monitor.py` | Checks the code, not how good the AI is |
