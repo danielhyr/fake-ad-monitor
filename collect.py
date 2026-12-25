@@ -144,7 +144,7 @@ LIST = """() => [...document.querySelectorAll('creative-preview')].map(c => ({
 def read_google_ad(page, link, picture=None, tries=2):
     page.goto(link + "&hl=en", wait_until="domcontentloaded"); page.wait_for_timeout(6000); check_open(page)
     found = {}
-    for _ in range(8):  # some ads take a while to appear
+    for n in range(8):  # some ads take a while to appear
         for f in page.frames[1:]:
             try:
                 # Hidden frames, and the strip of previews below, hold other ads by the same advertiser.
@@ -156,6 +156,8 @@ def read_google_ad(page, link, picture=None, tries=2):
                 found = ad; break
         if not found and page.locator("img[src*='/simgad/']:not(creative-preview img):visible").count():
             found = dict(headline="This ad is an image, so the script can't read its words")
+        if not found and (n == 7 or page.locator("iframe:not(creative-preview iframe):visible").count()) and re.search(r"Format:\s*Video", page.locator("body").inner_text()):
+            found = dict(headline="This ad is a video, so the script can't read its words"); page.wait_for_timeout(6000)  # videos draw slowly
         if found:
             break
         page.wait_for_timeout(1000)
@@ -164,7 +166,7 @@ def read_google_ad(page, link, picture=None, tries=2):
         return read_google_ad(page, link, picture, tries - 1)
     details = page.locator("body").inner_text()
     if picture:
-        page.screenshot(path=picture)
+        page.screenshot(path=picture, full_page=True, clip=dict(x=0, y=0, width=1280, height=1000))  # tall enough for the whole ad
     grab = lambda label: (re.search(label + r":\s*(.+)", details) or [None, ""])[1].strip()
     return found, grab("Last shown"), grab("Ad funded by")
 
@@ -184,6 +186,7 @@ def from_google(brand, limit, seen=(), show=False, pictures=None):
         try:
             for site in brand["domains"]:
                 page.goto(f"{GOOGLE}/?region=anywhere&hl=en&domain={site}", wait_until="domcontentloaded"); page.wait_for_timeout(5000); check_open(page)
+                total = re.search(r"~?[\d.,]+[KM]?(?= ads)", page.locator("body").inner_text())
                 more = page.get_by_text("See all ads", exact=True)
                 if more.count():
                     more.first.click(); page.wait_for_timeout(2500)
@@ -199,14 +202,14 @@ def from_google(brand, limit, seen=(), show=False, pictures=None):
                 others = [r for r in rows if r["link"] and not approved(r["advertiser"], brand)]
                 new = [r for r in others if google_id(r["link"]) not in seen]
                 ours += len(rows) - len(others)
-                print(f"  {site}: read {len(rows)} ads, {len(others)} from advertisers you haven't approved, {len(new)} new", flush=True)
+                print(f"  {site}: read {len(rows)} ads (Google's page says {total.group() if total else 'nothing about the total'}), {len(others)} from advertisers you haven't approved, {len(new)} new", flush=True)
                 for r in new:
                     page.wait_for_timeout(2000)
                     i = google_id(r["link"]); picture = os.path.join(pictures, i + ".png") if pictures else None
                     ad, last, payer = read_google_ad(page, r["link"], picture)
                     ads.append(dict(id=i, advertiser=r["advertiser"], paid_by=payer,
                                     headline=ad.get("headline") or "Couldn't read this ad. Open its library link.", text=ad.get("text", ""),
-                                    shown_domain=ad.get("shown_domain") or site, final_domain=ad.get("shown_domain") or site, last_shown=last, link=r["link"], destination_hidden=True))
+                                    shown_domain=ad.get("shown_domain") or site, final_domain=ad.get("shown_domain") or site, last_shown=last, link=r["link"], destination_hidden=True, unread=not ad))
         except Blocked as e:
             problem = f"Google's page was stopped early: {e}."
         except Error as e:

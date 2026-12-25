@@ -110,6 +110,8 @@ def run(brand, sources=collect.SOURCES, limit=2500, gather=collect.collect, open
     with open(page, "w") as f:
         f.write(report_page(brand, ads, res, report, now.strftime("%B %-d, %Y at %H:%M"), notes))
     for a in ads:  # only once everything is saved, so a crash means the ads come up again
+        if a.get("unread"):
+            continue  # try again next time
         for i in {a["id"], *a.get("same_as", [])}:
             seen.setdefault(i, now.date().isoformat())
     save(seen_file, seen)

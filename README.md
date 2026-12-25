@@ -145,6 +145,8 @@ python3 -m venv .venv && .venv/bin/pip install playwright
 .venv/bin/python watch.py
 ```
 
+The first run takes a while (about 27 minutes in our test of a brand with 1,200 Google ads). Later runs only open new ads, and the next one took 2 minutes.
+
 It collects ads, checks the ones it hasn't seen before, and opens a report if any need a look. Playwright drives your installed Google Chrome, in a separate signed-out window. If imajev isn't running, the script starts it and stops it afterwards. Run `bash start_model.sh` once first, so the 10 GB download is out of the way.
 
 **3. Run it every day** (Mac only):
@@ -163,7 +165,7 @@ Each run is saved in `runs/`, with the ads, pictures of the Google ones and the 
 
 | Source | How | What it covers |
 |---|---|---|
-| Google | A script reads the public [Ads Transparency Center](https://adstransparency.google.com/) page, slowly | Ads listed under your official sites, anywhere in the world. Not lookalike sites, and not where an ad really goes |
+| Google | A script reads the public [Ads Transparency Center](https://adstransparency.google.com/) page, slowly | Ads listed under your official sites, anywhere in the world. Not lookalike sites, and not where an ad really goes. Image and video ads are saved as pictures, because the script can't read their words |
 | Bing | Microsoft's official [Ad Library API](https://learn.microsoft.com/en-us/advertising/guides/ad-library-api?view=bingads-13), no account needed | Ads shown in Europe that match your `searches`, with where they really go |
 | Facebook and Instagram | Meta's official [Ad Library API](https://www.facebook.com/ads/library/api/). **Not tested with a real token yet** | Ads shown in the EU or UK that match your `searches` |
 | TikTok | Not checked. Its library asks for a human check, and its API needs an approved application | |

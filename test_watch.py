@@ -30,6 +30,9 @@ class T(unittest.TestCase):
         self.assertEqual([(x["id"], x["verdict"]) for x in r["results"]], [("google-2", "fake")])
         r = self.go(); self.assertEqual(r["results"], []); self.assertIn("No new ads", self.told[-1][1]); self.assertIsNone(self.told[-1][2])
 
+    def test_unread_ads_are_tried_again(self):
+        self.batch = [ad(1, unread=True)]; self.go(); self.assertEqual(len(self.go()["results"]), 1)
+
     def test_a_blocked_source_is_never_silent(self):
         self.problem = "Google asked for a human check."; r = self.go()
         self.assertIn("Not a complete check", self.told[-1][1]); self.assertIn("human check", open(r["folder"] + "/report.html").read())
