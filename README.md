@@ -20,7 +20,7 @@ This demo doesn't measure that effect. The [calculator](#lost-traffic) below giv
 
 These three ads were in Google's public [Ads Transparency Center](https://adstransparency.google.com/) on December 24, 2026. They use the name of Kraken, a crypto exchange, and **look like impersonation**:
 
-- They show a real kraken.com address, but they're listed under individuals' names. Kraken's own ads there are listed under its company, Payward Inc.
+- They show a real kraken.com address, but they're listed under individuals' names. Most ads for kraken.com there are listed under Kraken's company, Payward Inc.
 - They push people to call a support number. Kraken [doesn't publish one](https://support.kraken.com/articles/115013099227-how-to-contact-kraken-phone-support), and says to treat any you find online as possible phishing.
 
 That isn't proof. We didn't click them, Google doesn't show where they lead, and an affiliate or agency could be behind them. The names are covered for that reason. This project isn't connected to Kraken.
