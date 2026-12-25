@@ -67,7 +67,7 @@ h3{{margin:0 0 4px;font-size:17px}}p{{margin:4px 0;overflow-wrap:anywhere}}.dim{
         out.append(f"<h2>{title} ({len(group)})</h2>" + ("" if group else '<p class="dim">None.</p>'))
         for a in group:
             more = len(a.get("same_as", [])) - 1
-            out.append(f"<article><h3>{e(a['headline'])}</h3><p>{e(a['text'])}</p><p><b>Why:</b> {e(by[a['id']]['reason'])}</p><p class=\"dim\">{e(a['id'].split('-')[0].capitalize())} ad by {e(a['advertiser'] or 'an unnamed advertiser')}. Shows {e(a['shown_domain'])}, goes to {e(a['final_domain'])}."
+            out.append(f"<article><h3>{e(a['headline'])}</h3><p>{e(a['text'])}</p><p><b>Why:</b> {e(by[a['id']]['reason'])}</p><p class=\"dim\">{e(a['id'].split('-')[0].capitalize())} ad by {e(a['advertiser'] or 'an unnamed advertiser')}. Shows {e(a['shown_domain'])}" + (". The library doesn't say where it really goes." if a.get("destination_hidden") else f", goes to {e(a['final_domain'])}.")
                        + (f" Last shown: {e(a['last_shown'])}." if a.get("last_shown") else "") + (f" Plus {more} more like it." if more > 0 else "") + "</p>"
                        + (f'<p><a href="{e(a["link"])}">See it in the ad library</a></p>' if a.get("link", "").startswith((collect.GOOGLE + "/", "https://www.facebook.com/ads/library/")) else "")
                        + (f'<img alt="The ad in the library" src="{e(a["picture"])}" loading="lazy">' if a.get("picture") and v != "fine" else "")

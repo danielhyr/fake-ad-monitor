@@ -147,7 +147,7 @@ Advertiser: {ad["advertiser"]}
 Headline: {ad["headline"]}
 Ad text: {ad["text"]}
 Shown address: {ad["shown_domain"]}
-Actual destination: {ad["final_domain"]}
+Actual destination: {"not shown in the ad library" if ad.get("destination_hidden") else ad["final_domain"]}
 Landing page: {ad["page_text"] or "see screenshot " + str(ad.get("screenshot"))}
 Why: {r["reason"]}
 Official websites: {", ".join(brand["domains"])}"""
@@ -178,7 +178,7 @@ def review(ads, res, drafts, brand):
         group = [a for a in ads if by[a["id"]]["verdict"] == v]
         out += ["", f"## {title} ({len(group)})"]
         for a in group:
-            out += ["", f"**{a['headline']}** ({a['id']})", "", f"- Goes to: {a['final_domain']}", f"- Why: {by[a['id']]['reason']}"]
+            out += ["", f"**{a['headline']}** ({a['id']})", "", f"- Shows: {a['shown_domain']} (the library doesn't say where it really goes)" if a.get("destination_hidden") else f"- Goes to: {a['final_domain']}", f"- Why: {by[a['id']]['reason']}"]
             out += [f"- {label}: {a[k]}" for k, label in (("last_shown", "Last shown"), ("link", "See it in the ad library")) if a.get(k)]
             if a["id"] in drafts:
                 out += ["", "```text", drafts[a["id"]].replace("```", ""), "```"]

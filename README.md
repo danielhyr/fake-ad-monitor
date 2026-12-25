@@ -1,12 +1,12 @@
 # Fake ad monitor (demo)
 
-People search for a brand, and a scammer pays for an ad that looks like it. This tool reads a file of search ads that use your brand's name and sorts them into three groups:
+People search for a brand, and a scammer pays for an ad that looks like it. This tool collects ads that use your brand's name from public ad libraries, once a day if you like, and sorts them into three groups:
 
 - **Likely fake:** with a draft report ready for someone to send.
 - **Needs a person:** the tool isn't sure.
 - **Left alone:** reviews, news, competitors and your own ads.
 
-It never reports anything itself. It covers search ads only, and it **doesn't collect ads yet**: you give it a file. Every brand, advertiser, ad and website in the demo is invented, apart from the [real examples](#real-examples) below.
+It never reports anything itself. Every brand, advertiser, ad and website in the demo is invented, apart from the [real examples](#real-examples) below.
 
 ![The review desk: a list of ads on the left, and on the right one ad the AI rates 90% likely to be pretending, with its landing page](docs/review.png)
 
@@ -129,6 +129,7 @@ To add the AI, you need a Mac with Apple silicon, Python 3.11 to 3.13 and about 
  "domains": ["yourbrand.com"],
  "advertisers": ["Your Brand Inc", "Your Ad Agency"],
  "known_sites": ["your-affiliate.com", "a-competitor.com"],
+ "searches": ["your brand", "your brand login", "your brand support"],
  "model_url": "http://127.0.0.1:8765/v1/systemone"
 }
 ```
@@ -137,7 +138,43 @@ For `advertisers`, use the names the ad platform shows for your own accounts, ag
 
 Subdomains are included, so `yourbrand.com` also covers `help.yourbrand.com`. Everything on a known site is left alone, so don't list places where anyone can make a page, such as free website builders.
 
-**2. Put the ads in a file.** Copy `my_ads.example.json` to `my_ads.json` and add one entry per ad:
+**2. Run the whole check:**
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install playwright
+.venv/bin/python watch.py
+```
+
+It collects ads, checks the ones it hasn't seen before, and opens a report if any need a look. Playwright drives your installed Google Chrome, in a separate signed-out window. If imajev isn't running, the script starts it and stops it afterwards. Run `bash start_model.sh` once first, so the 10 GB download is out of the way.
+
+**3. Run it every day** (Mac only):
+
+```bash
+.venv/bin/python watch.py --daily 10:00
+```
+
+You get a notification after each run. Use `--weekly 10:00` for Mondays only, and `--off` to stop. Daily is better, because some scam ads run for less than a day. If the Mac is asleep at that time, the check runs when it wakes. macOS blocks scheduled scripts from Documents, Desktop and Downloads, so keep this folder somewhere else, such as your home folder.
+
+Each run is saved in `runs/`, with the ads, pictures of the Google ones and the decisions, because ads can disappear.
+
+**4. Work through the report.** Start with "Needs a person", then check each "Likely fake" before you send its draft report to the ad platform. If an honest site keeps coming up, add it to `known_sites`. If an honest advertiser does, add it to `advertisers`.
+
+## Where the ads come from
+
+| Source | How | What it covers |
+|---|---|---|
+| Google | A script reads the public [Ads Transparency Center](https://adstransparency.google.com/) page, slowly | Ads listed under your official sites, anywhere in the world. Not lookalike sites, and not where an ad really goes |
+| Bing | Microsoft's official [Ad Library API](https://learn.microsoft.com/en-us/advertising/guides/ad-library-api?view=bingads-13), no account needed | Ads shown in Europe that match your `searches`, with where they really go |
+| Facebook and Instagram | Meta's official [Ad Library API](https://www.facebook.com/ads/library/api/). **Not tested with a real token yet** | Ads shown in the EU or UK that match your `searches` |
+| TikTok | Not checked. Its library asks for a human check, and its API needs an approved application | |
+
+- **Meta needs a token.** Its rules [don't allow scripts](https://developers.facebook.com/documentation/development/terms-and-policies/automated-data-collection) on the library website. To use the API, confirm your identity with Meta, create a developer app and save its access token in `meta_token.txt`. That file is never uploaded.
+- **Gaps are reported.** If a source blocks the script or returns nothing, the notification and report say the check isn't complete. The script never tries to get around a block or a human check.
+- **Check the terms before using this at work.** Google's [ad library terms](https://adstransparency.google.com/terms) allow searching it for your organization's own research, but have your legal team confirm that covers a daily script.
+
+## Check a list of ads you already have
+
+**1. Put the ads in a file.** Copy `my_ads.example.json` to `my_ads.json` and add one entry per ad:
 
 | Field | What to put | Needed? |
 |---|---|---|
@@ -151,7 +188,7 @@ Subdomains are included, so `yourbrand.com` also covers `help.yourbrand.com`. Ev
 
 Without `page_text` or a screenshot, the AI has only the ad to go on. Don't open a suspicious page on your everyday computer.
 
-**3. Run it:**
+**2. Run it:**
 
 ```bash
 python3 monitor.py --ads my_ads.json
@@ -159,11 +196,11 @@ python3 monitor.py --ads my_ads.json
 
 Add `--rules-only` to skip the AI. If the AI isn't running, every ad it should have judged goes to a person, with a note saying the AI can't be reached.
 
-**4. Work through the review list** in `results/my_ads_imajev.md`. Start with "Needs a person", then check each "Likely fake" before you send its draft report to the ad platform. If an honest site keeps coming up, add it to `known_sites`.
+**3. Work through the review list** in `results/my_ads_imajev.md`.
 
 ## What a team would need to run it for real
 
-- **Live ads.** This is the biggest gap. It needs a permitted source of ads and landing pages, checked in each country.
+- **Wider sources.** The free libraries leave out lookalike sites on Google and most ads outside Europe on the others. None of them save landing pages.
 - **An owner.** Someone, probably in fraud or legal, has to review the list each day and send the reports.
 - **A test on real ads.** Use past scams and honest ads your team has labelled, and set the cut-offs from those.
 - **Checks from different places.** Scammers may show a reviewer a harmless page and a customer a different one.
@@ -179,11 +216,13 @@ Add `--rules-only` to skip the AI. If the AI isn't running, every ad it should h
 
 | File | What it does |
 |---|---|
+| `watch.py` | The whole check, by hand or on a schedule |
+| `collect.py` | Finds the ads |
 | `monitor.py` | The rules, the AI questions and the review list |
-| `brand.json` | Your brand, official sites, approved advertisers and known sites |
+| `brand.json` | Your brand, official sites, approved advertisers, known sites and search words |
 | `my_ads.example.json` | Two example ads to copy |
 | `start_model.sh` | Installs and runs the AI |
 | `lost_traffic.py` | The estimate |
 | `build_page.py` | Builds the demo page |
 | `make_ads.py` | Writes the demo ads and their answers |
-| `test_monitor.py` | Checks the code, not how good the AI is |
+| `test_*.py` | Check the code, not how good the AI is |

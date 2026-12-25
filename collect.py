@@ -107,7 +107,7 @@ def from_meta(brand, limit, seen=(), get=get_json, token=None):
                     site = host(first(x, "ad_creative_link_captions")); body = first(x, "ad_creative_bodies")
                     site = site if "." in site else "no-website"  # some ads only open a message
                     ads.setdefault(x["id"], dict(id="meta-" + x["id"], advertiser=x.get("page_name") or "", headline=first(x, "ad_creative_link_titles") or body[:80] or "Ad without text",
-                                                 text=body[:600], shown_domain=site, final_domain=site, last_shown="running now", link="https://www.facebook.com/ads/library/?id=" + x["id"]))
+                                                 text=body[:600], shown_domain=site, final_domain=site, last_shown="running now", destination_hidden=True, link="https://www.facebook.com/ads/library/?id=" + x["id"]))
         except (Blocked, KeyError) as e:
             problem = f"Meta stopped answering ({e}). The token may have expired."; break
     keep, n = one_per_advertiser(list(ads.values()), brand, seen)
@@ -191,7 +191,7 @@ def from_google(brand, limit, seen=(), show=False, pictures=None):
                     ad, last, payer = read_google_ad(page, r["link"], picture)
                     ads.append(dict(id=i, advertiser=r["advertiser"], paid_by=payer,
                                     headline=ad.get("headline") or "Couldn't read this ad. Open its library link.", text=ad.get("text", ""),
-                                    shown_domain=ad.get("shown_domain") or site, final_domain=ad.get("shown_domain") or site, last_shown=last, link=r["link"]))
+                                    shown_domain=ad.get("shown_domain") or site, final_domain=ad.get("shown_domain") or site, last_shown=last, link=r["link"], destination_hidden=True))
         except Blocked as e:
             problem = f"Google's page was stopped early: {e}."
         except Error as e:
