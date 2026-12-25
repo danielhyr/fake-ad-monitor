@@ -1,0 +1,97 @@
+{
+ "set": "advertisers",
+ "model": null,
+ "cutoffs": {
+  "fake_at": 0.8,
+  "fine_at": 0.2,
+  "unknown_at": 0.3
+ },
+ "results": [
+  {
+   "id": "advertisers-01",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-02",
+   "verdict": "fine",
+   "reason": "It goes to an official website.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-03",
+   "verdict": "check",
+   "reason": "It uses your official address, but Marla Quill isn't on your approved advertiser list.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-04",
+   "verdict": "check",
+   "reason": "It uses your official address, but Tobin Reeve isn't on your approved advertiser list.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-05",
+   "verdict": "check",
+   "reason": "It uses your official address, but an unnamed advertiser isn't on your approved advertiser list.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-06",
+   "verdict": "check",
+   "reason": "It uses your official address, but Sample Exchange Inc Support isn't on your approved advertiser list.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-07",
+   "verdict": "check",
+   "reason": "It uses your official address, but Harbour Clicks isn't on your approved advertiser list.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  },
+  {
+   "id": "advertisers-08",
+   "verdict": "fake",
+   "reason": "It shows sampleexchange.example but goes to rewards-desk.example.",
+   "by": "rule",
+   "seconds": 0.0,
+   "model": null
+  }
+ ],
+ "drafts": {
+  "advertisers-08": "This ad appears to impersonate Sample Exchange.\nAdvertiser: Oakline Digital\nHeadline: Sample Exchange Rewards\nAd text: Claim today.\nShown address: sampleexchange.example\nActual destination: rewards-desk.example\nLanding page: see screenshot None\nWhy: It shows sampleexchange.example but goes to rewards-desk.example.\nOfficial websites: sampleexchange.example"
+ },
+ "score": {
+  "ads": 8,
+  "fakes": 5,
+  "fine": 3,
+  "caught": 1,
+  "cleared": 2,
+  "missed": [],
+  "false_alarms": [],
+  "fakes_for_a_person": [
+   "advertisers-03",
+   "advertisers-04",
+   "advertisers-05",
+   "advertisers-06"
+  ],
+  "fine_for_a_person": [
+   "advertisers-07"
+  ],
+  "ai_seconds": []
+ }
+}

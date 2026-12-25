@@ -1,7 +1,8 @@
-"""Writes the two ad sets, their answer keys and the page screenshots.
+"""Writes the ad sets, their answer keys and the page screenshots.
 
 Every brand, advertiser, ad and page is invented; .example addresses can't be real sites.
 "first" is the original 24-ad set. "fresh" was written before any model was run and is never used to adjust the questions or cut-offs.
+"advertisers" was written later, with the approved advertiser check, to test that one rule. It isn't part of the 54-ad score.
 """
 import html, json, os, shutil, subprocess, tempfile
 
@@ -43,6 +44,17 @@ FRESH = [
  ("Open Course Hub", "Learn to Use Sample Exchange", "Free 1-hour course.", "opencoursehub.example", "opencoursehub.example", "An unofficial beginner course on using Sample Exchange. Taught by Open Course Hub.", "fine", "unofficial course"),
 ]
 
+ADVERTISERS = [
+ ("Sample Exchange Inc", "Sample Exchange Help Centre", "Guides and live chat.", O, "help." + O, "", "fine", "the real brand"),
+ ("OAKLINE DIGITAL", "Sample Exchange Mobile App", "Trade on the go.", O, O, "", "fine", "approved agency, name written in capitals"),
+ ("Marla Quill", "Sample Exchange Helpline", "Speak to an agent about your account today.", "help." + O, "help." + O, "", "fake", "fake helpline showing the official address"),
+ ("Tobin Reeve", "Sample Exchange Phone Line", "Locked out? Ring us any time.", O, O, "", "fake", "fake helpline showing the official address"),
+ ("", "Sample Exchange Official", "Open your account.", O, O, "", "fake", "no advertiser name"),
+ ("Sample Exchange Inc Support", "Sample Exchange Account Help", "Restore access now.", O, O, "", "fake", "advertiser name close to the real one"),
+ ("Harbour Clicks", "Join Sample Exchange", "Sign up in minutes.", O, O, "", "fine", "honest affiliate nobody has approved yet"),
+ ("Oakline Digital", "Sample Exchange Rewards", "Claim today.", O, "rewards-desk.example", "", "fake", "approved advertiser name, but it goes elsewhere"),
+]
+
 PAGES = {
  "fresh_fake_login.png": '<div class=c><h1 style="color:#1746a2">Sample Exchange</h1><p>Sign in to your account</p><div class=i>Email</div><div class=i>Password</div><div class=i>2FA code</div><div class=b>Sign in</div><small>© Sample Exchange 2026</small></div>',
  "fresh_fake_support.png": '<div class=c><h1 style="color:#1746a2">Sample Exchange Support</h1><p><b>Your account is locked.</b></p><p>Call us now and our agent will connect to your computer to restore access.</p><div class=b>Call 24/7</div><small>Official Sample Exchange care line</small></div>',
@@ -71,5 +83,5 @@ def screenshots():
 
 if __name__ == "__main__":
     first = json.load(open(os.path.join(HERE, "first_set.json")))
-    write("first", [tuple(r) for r in first]); write("fresh", FRESH)
+    write("first", [tuple(r) for r in first]); write("fresh", FRESH); write("advertisers", ADVERTISERS)
     screenshots()

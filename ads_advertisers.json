@@ -1,0 +1,82 @@
+[
+ {
+  "id": "advertisers-01",
+  "advertiser": "Sample Exchange Inc",
+  "headline": "Sample Exchange Help Centre",
+  "text": "Guides and live chat.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "help.sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-02",
+  "advertiser": "OAKLINE DIGITAL",
+  "headline": "Sample Exchange Mobile App",
+  "text": "Trade on the go.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-03",
+  "advertiser": "Marla Quill",
+  "headline": "Sample Exchange Helpline",
+  "text": "Speak to an agent about your account today.",
+  "shown_domain": "help.sampleexchange.example",
+  "final_domain": "help.sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-04",
+  "advertiser": "Tobin Reeve",
+  "headline": "Sample Exchange Phone Line",
+  "text": "Locked out? Ring us any time.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-05",
+  "advertiser": "",
+  "headline": "Sample Exchange Official",
+  "text": "Open your account.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-06",
+  "advertiser": "Sample Exchange Inc Support",
+  "headline": "Sample Exchange Account Help",
+  "text": "Restore access now.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-07",
+  "advertiser": "Harbour Clicks",
+  "headline": "Join Sample Exchange",
+  "text": "Sign up in minutes.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "sampleexchange.example",
+  "page_text": "",
+  "screenshot": null
+ },
+ {
+  "id": "advertisers-08",
+  "advertiser": "Oakline Digital",
+  "headline": "Sample Exchange Rewards",
+  "text": "Claim today.",
+  "shown_domain": "sampleexchange.example",
+  "final_domain": "rewards-desk.example",
+  "page_text": "",
+  "screenshot": null
+ }
+]

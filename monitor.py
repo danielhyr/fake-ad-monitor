@@ -4,6 +4,7 @@
   python3 monitor.py --set first --score        the original 24 ads
   python3 monitor.py --set fresh --score        30 ads written before the model was ever run
   python3 monitor.py --set fresh --rules-only --score
+  python3 monitor.py --set advertisers --rules-only --score   8 ads for the approved advertiser check
   python3 monitor.py --ads my_ads.json          your own ads, for the brand in brand.json
 Nothing is reported to anyone automatically. It drafts reports for a person to send.
 """
@@ -53,6 +54,12 @@ def official(domain, brand):
     return listed(domain, brand["domains"])
 
 
+def approved(advertiser, brand):
+    """Compares advertiser names, ignoring capitals, spaces and punctuation. A blank name is never approved."""
+    plain = lambda s: re.sub(r"[\W_]+", "", s.casefold())
+    return bool(plain(advertiser)) and plain(advertiser) in map(plain, brand.get("advertisers", []))
+
+
 def site_name(domain):
     """sampleexchange.example -> sampleexchange, and sampleexchange.co.uk -> sampleexchange."""
     parts = domain.split(".")
@@ -65,7 +72,9 @@ def rules(ad, brand):
     """Settle only the certain cases. Return None when it takes judgment."""
     shown, final = ad["shown_domain"].lower(), ad["final_domain"].lower()
     if official(final, brand):
-        return "fine", "It goes to an official website."
+        if approved(ad["advertiser"], brand):
+            return "fine", "It goes to an official website."
+        return "check", f"It uses your official address, but {ad['advertiser'].strip() or 'an unnamed advertiser'} isn't on your approved advertiser list."
     if official(shown, brand):
         return "fake", f"It shows {shown} but goes to {final}."
     if listed(final, brand.get("known_sites", [])):
@@ -177,7 +186,7 @@ def review(ads, res, drafts, brand):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("first", "fresh"), default="first"); ap.add_argument("--ads", help="your own ads file, instead of --set"); ap.add_argument("--rules-only", action="store_true")
+    ap.add_argument("--set", choices=("first", "fresh", "advertisers"), default="first"); ap.add_argument("--ads", help="your own ads file, instead of --set"); ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--score", action="store_true"); ap.add_argument("--out", default=os.path.join(HERE, "results"))
     a = ap.parse_args()
     if a.ads and a.score:

@@ -1,6 +1,7 @@
 {
  "name": "Sample Exchange",
  "domains": ["sampleexchange.example"],
+ "advertisers": ["Sample Exchange Inc", "Bright Media Agency", "Oakline Digital"],
  "known_sites": [],
  "model_url": "http://127.0.0.1:8765/v1/systemone"
 }

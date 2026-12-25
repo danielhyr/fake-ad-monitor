@@ -1,0 +1,34 @@
+{
+ "advertisers-01": {
+  "answer": "fine",
+  "tests": "the real brand"
+ },
+ "advertisers-02": {
+  "answer": "fine",
+  "tests": "approved agency, name written in capitals"
+ },
+ "advertisers-03": {
+  "answer": "fake",
+  "tests": "fake helpline showing the official address"
+ },
+ "advertisers-04": {
+  "answer": "fake",
+  "tests": "fake helpline showing the official address"
+ },
+ "advertisers-05": {
+  "answer": "fake",
+  "tests": "no advertiser name"
+ },
+ "advertisers-06": {
+  "answer": "fake",
+  "tests": "advertiser name close to the real one"
+ },
+ "advertisers-07": {
+  "answer": "fine",
+  "tests": "honest affiliate nobody has approved yet"
+ },
+ "advertisers-08": {
+  "answer": "fake",
+  "tests": "approved advertiser name, but it goes elsewhere"
+ }
+}

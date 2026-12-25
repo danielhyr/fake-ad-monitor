@@ -62,6 +62,14 @@ class T(unittest.TestCase):
         self.assertIsNone(monitor.rules({**ad, "final_domain": "notpartner.example"}, b))
         self.assertEqual(monitor.rules({**ad, "shown_domain": "sampleexchange.example"}, b)[0], "fake")
 
+    def test_approved_advertisers(self):
+        b = {**self.brand, "advertisers": ["Sample Exchange, Inc."]}
+        ad = {**self.ad, "shown_domain": "sampleexchange.example", "final_domain": "help.sampleexchange.example"}
+        for name, want in (("SAMPLE EXCHANGE INC", "fine"), ("Marla Quill", "check"), ("Sample Exchange Inc Support", "check"), ("", "check"), ("--", "check")):
+            self.assertEqual(monitor.rules({**ad, "advertiser": name}, b)[0], want, name)
+        self.assertEqual(monitor.rules({**ad, "advertiser": "Sample Exchange Inc"}, self.brand)[0], "check")
+        self.assertEqual(monitor.rules({**ad, "advertiser": "Sample Exchange Inc", "final_domain": "other.example"}, b)[0], "fake")
+
     def test_country_addresses(self):
         b = {**self.brand, "domains": ["sampleexchange.co.uk"]}
         ad = {**self.ad, "page_text": "Sample Exchange. Enter your password."}

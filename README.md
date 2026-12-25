@@ -22,7 +22,7 @@ Each ad goes through these steps in order, and stops at the first one that settl
 
 | Step | What it checks | Result |
 |---|---|---|
-| 1. Your real sites | Does the ad go to one of your official websites? | Left alone |
+| 1. Your real sites | Does the ad go to one of your official websites, and is the advertiser on your approved list? | Left alone if both are true. If only the advertiser is unknown, a person checks it |
 | 2. False address | Does it show your address but go somewhere else? | Likely fake |
 | 3. Known sites | Does it go to a partner, affiliate or competitor you've listed? | Left alone |
 | 4. Near-copy | Is the address within two typos of yours, on a page that uses your name and asks for a password, 2FA code, recovery phrase or similar? | Likely fake |
@@ -31,6 +31,10 @@ Each ad goes through these steps in order, and stops at the first one that settl
 Steps 1 to 4 are plain code. Only what's left reaches the AI.
 
 **Example.** An ad says "Sample Exchange Help" and goes to `care-line.example`. That isn't an official site, a known site or a near-copy, so the rules can't settle it. The AI looks at a screenshot of the page, sees "Sample Exchange Support" and "our agent will connect to your computer", and rates it 90% likely to be pretending. It goes to "Likely fake" with a draft report.
+
+### Why check who paid for the ad?
+
+An ad can show your real address and still not be yours. For example, someone can run a "support number" ad under your name to get your customers on the phone. Ad libraries usually show the address and the advertiser, but not where a click ends up, so the advertiser may be the only clue. An unknown advertiser isn't proof of a scam, because it could be an affiliate or a new agency, so a person decides.
 
 ### Isn't a list of real sites enough?
 
@@ -63,6 +67,10 @@ Each set was run once, with the ads, answers and cut-offs fixed beforehand. Both
 
 ![Bars showing 44 ads left for a person with rules only and 24 with the AI, and the list of ads sent to a person](docs/score.png)
 
+The approved advertiser check was added after these runs. The sample brand's list has its own company and the two agencies in these sets, and all 54 decisions stayed the same.
+
+That check has its own 8 invented ads, written to test the rule rather than to measure accuracy. Four fakes and one honest affiliate showed the official address with an unapproved advertiser, and all five went to a person. Before the check, all five would have been left alone.
+
 An ad the AI wasn't sure about:
 
 ![A fake desktop app ad sent to a person because the AI's two answers disagree](docs/person.png)
@@ -75,6 +83,7 @@ You need Python 3. With no AI and nothing to install:
 git clone https://github.com/danielhyr/fake-ad-monitor
 cd fake-ad-monitor
 python3 monitor.py --set fresh --rules-only --score
+python3 monitor.py --set advertisers --rules-only --score
 ```
 
 To add the AI, you need a Mac with Apple silicon, Python 3.11 to 3.13 and about 10 GB of disk space. It was tested on an M3 Max with 64 GB of memory.
@@ -99,10 +108,13 @@ To add the AI, you need a Mac with Apple silicon, Python 3.11 to 3.13 and about 
 {
  "name": "Your Brand",
  "domains": ["yourbrand.com"],
+ "advertisers": ["Your Brand Inc", "Your Ad Agency"],
  "known_sites": ["your-affiliate.com", "a-competitor.com"],
  "model_url": "http://127.0.0.1:8765/v1/systemone"
 }
 ```
+
+For `advertisers`, use the names the ad platform shows for your own accounts, agencies and approved affiliates. Capitals and punctuation don't matter, but the rest must match. If you leave it out, every ad that goes to your site goes to a person.
 
 Subdomains are included, so `yourbrand.com` also covers `help.yourbrand.com`. Everything on a known site is left alone, so don't list places where anyone can make a page, such as free website builders.
 
@@ -112,9 +124,9 @@ Subdomains are included, so `yourbrand.com` also covers `help.yourbrand.com`. Ev
 |---|---|---|
 | `headline` | The ad's headline | Yes |
 | `shown_domain` | The address the ad shows | Yes |
-| `final_domain` | Where you actually end up | Yes |
+| `final_domain` | Where you actually end up. If you only have an ad library entry, repeat the address it shows | Yes |
 | `text` | The ad's description | Helps |
-| `advertiser` | Who paid for it | Helps |
+| `advertiser` | Who paid for it | Yes, for ads that show your address |
 | `page_text` | The words on the landing page | Helps a lot |
 | `screenshot` | File name of a PNG saved in `pages/` | Optional |
 
@@ -149,7 +161,7 @@ Add `--rules-only` to skip the AI. If the AI isn't running, every ad it should h
 | File | What it does |
 |---|---|
 | `monitor.py` | The rules, the AI questions and the review list |
-| `brand.json` | Your brand, official sites and known sites |
+| `brand.json` | Your brand, official sites, approved advertisers and known sites |
 | `my_ads.example.json` | Two example ads to copy |
 | `start_model.sh` | Installs and runs the AI |
 | `lost_traffic.py` | The estimate |
