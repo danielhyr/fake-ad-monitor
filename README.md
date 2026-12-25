@@ -94,6 +94,85 @@ An ad the AI wasn't sure about:
 
 ![A fake desktop app ad sent to a person because the AI's two answers disagree](docs/person.png)
 
+## Install it with an AI agent
+
+Paste this into a coding agent that can run commands on your Mac, such as Claude Code:
+
+> Install https://github.com/danielhyr/fake-ad-monitor for me. Follow the "Steps for the agent" section of its README.
+
+### Steps for the agent
+
+Run each step, check the result, and stop to tell the user if a check fails.
+
+**Rules**
+
+- Ask before the 10 GB model download, before turning on the schedule, and before replacing any existing file.
+- Never click a collected ad, open its website, or report it to a platform.
+- If an ad library blocks the script or asks for a human check, stop and say so. Don't try to get around it.
+- Don't commit `runs/`, `found_ads.json`, `my_ads.json`, `meta_token.txt` or the user's own `brand.json` to a public repo.
+
+**1. Check the computer.** The full setup needs a Mac with Apple silicon, Python 3.11 to 3.13, Google Chrome, and about 10 GB free.
+
+```bash
+uname -sm                                # expect: Darwin arm64
+ls /opt/homebrew/bin/python3.1[123] /usr/local/bin/python3.1[123] 2>/dev/null   # expect: at least one
+ls -d "/Applications/Google Chrome.app"
+df -h ~
+```
+
+If only Python is missing, offer `brew install python@3.12`. On other computers, stop after step 3: the rules work, but the AI and the schedule don't.
+
+**2. Download and set up.** Use the home folder, because macOS blocks scheduled scripts from Documents, Desktop and Downloads.
+
+```bash
+cd ~ && git clone https://github.com/danielhyr/fake-ad-monitor && cd fake-ad-monitor
+PY=$(command -v python3.13 || command -v python3.12 || command -v python3.11)
+"$PY" -m venv .venv && .venv/bin/pip install playwright
+```
+
+Don't run `playwright install`. The script uses the Chrome that's already there.
+
+**3. Check the code and the rules.**
+
+```bash
+.venv/bin/python -W ignore -m unittest test_collect test_watch test_monitor   # expect: OK
+.venv/bin/python monitor.py --set advertisers --rules-only --score           # expect: 1 likely fake, 5 for a person, 2 left alone
+```
+
+**4. Install the AI.** Ask first. This runs until it's stopped, so start it in the background. The first run can take a while.
+
+```bash
+nohup bash start_model.sh > model.log 2>&1 &
+curl -s http://127.0.0.1:8765/v1/models      # repeat until it answers; if it doesn't, read model.log
+.venv/bin/python monitor.py --set fresh --score --out /tmp/fake-ad-test
+```
+
+Expect no `missed` and no `false alarms` lines. Then stop the server you started. `watch.py` starts and stops it by itself from now on.
+
+**5. Set up the brand.** Ask the user for each of these, then write `brand.json` as shown in [Use it on your own brand](#use-it-on-your-own-brand). Don't guess the approved advertisers.
+
+- The brand's name and its official websites.
+- The company, agency and affiliate names that are allowed to run its ads, as the ad platform shows them.
+- Partner, affiliate or competitor sites to leave alone. This can be empty.
+- Three to five searches, such as the brand's name with "login" or "support".
+
+**6. Run it once.** The first run can take 30 minutes or more for a brand with many ads, so run it in the background and wait.
+
+```bash
+.venv/bin/python watch.py
+```
+
+Read the summary it prints. Tell the user how many ads need a look, where `report.html` is, and any line that says the check wasn't complete. "Needs a person" doesn't mean an ad is fake. If one advertiser has many flagged ads, ask whether it's their agency and should be in `advertisers`.
+
+**7. Offer the schedule.** Turn it on only if the user says yes, at the time they choose:
+
+```bash
+.venv/bin/python watch.py --daily 10:00
+launchctl print gui/$(id -u)/fake-ad-monitor | head -3    # expect: details of the job, not an error
+```
+
+To undo it, run `.venv/bin/python watch.py --off`. To remove everything, turn the schedule off, then ask before deleting `~/fake-ad-monitor` and `~/models/imajev`.
+
 ## Try the demo
 
 You need Python 3. With no AI and nothing to install:
@@ -165,7 +244,7 @@ Each run is saved in `runs/`, with the ads, pictures of the Google ones and the 
 
 | Source | How | What it covers |
 |---|---|---|
-| Google | A script reads the public [Ads Transparency Center](https://adstransparency.google.com/) page, slowly | Ads listed under your official sites, anywhere in the world. Not lookalike sites, and not where an ad really goes. Image and video ads are saved as pictures, because the script can't read their words |
+| Google | A script reads the public [Ads Transparency Center](https://adstransparency.google.com/) page, slowly | Ads listed under your official sites, anywhere in the world. Not lookalike sites, and not where an ad really goes. Image and video ads are saved as pictures, because the script can't read their words, and a video's picture is sometimes blank |
 | Bing | Microsoft's official [Ad Library API](https://learn.microsoft.com/en-us/advertising/guides/ad-library-api?view=bingads-13), no account needed | Ads shown in Europe that match your `searches`, with where they really go |
 | Facebook and Instagram | Meta's official [Ad Library API](https://www.facebook.com/ads/library/api/). **Not tested with a real token yet** | Ads shown in the EU or UK that match your `searches` |
 | TikTok | Not checked. Its library asks for a human check, and its API needs an approved application | |

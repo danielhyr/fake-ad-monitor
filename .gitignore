@@ -7,3 +7,5 @@ results/found_ads*
 results/*.md
 meta_token.txt
 runs/
+model.log
+.venv/
