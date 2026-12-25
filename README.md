@@ -115,7 +115,7 @@ Run each step, check the result, and stop to tell the user if a check fails.
 
 ```bash
 uname -sm                                # expect: Darwin arm64
-ls /opt/homebrew/bin/python3.1[123] /usr/local/bin/python3.1[123] 2>/dev/null   # expect: at least one
+command -v python3.13 python3.12 python3.11   # expect: at least one path
 ls -d "/Applications/Google Chrome.app"
 df -h ~
 ```
@@ -142,12 +142,12 @@ Don't run `playwright install`. The script uses the Chrome that's already there.
 **4. Install the AI.** Ask first. This runs until it's stopped, so start it in the background. The first run can take a while.
 
 ```bash
-nohup bash start_model.sh > model.log 2>&1 &
+nohup bash start_model.sh > model.log 2>&1 & echo $! > /tmp/fake-ad-model.pid
 curl -s http://127.0.0.1:8765/v1/models      # repeat until it answers; if it doesn't, read model.log
 .venv/bin/python monitor.py --set fresh --score --out /tmp/fake-ad-test
 ```
 
-Expect no `missed` and no `false alarms` lines. Then stop the server you started. `watch.py` starts and stops it by itself from now on.
+Expect no `missed` and no `false alarms` lines. Then stop the server you started: `kill $(cat /tmp/fake-ad-model.pid)`. `watch.py` starts and stops it by itself from now on.
 
 **5. Set up the brand.** Ask the user for each of these, then write `brand.json` as shown in [Use it on your own brand](#use-it-on-your-own-brand). Don't guess the approved advertisers.
 
