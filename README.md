@@ -6,7 +6,7 @@ People search for a brand, and a scammer pays for an ad that looks like it. This
 - **Needs a person:** the tool isn't sure.
 - **Left alone:** reviews, news, competitors and your own ads.
 
-It never reports anything itself. It covers search ads only, and it **doesn't collect ads yet**: you give it a file. Every brand, advertiser, ad and website in this repo is invented.
+It never reports anything itself. It covers search ads only, and it **doesn't collect ads yet**: you give it a file. Every brand, advertiser, ad and website in the demo is invented, apart from the [real examples](#real-examples) below.
 
 ![The review desk: a list of ads on the left, and on the right one ad the AI rates 90% likely to be pretending, with its landing page](docs/review.png)
 
@@ -15,6 +15,25 @@ It never reports anything itself. It covers search ads only, and it **doesn't co
 Fake ads put customers at risk, and they can also take clicks from the brand's own campaigns. Both show up on the same searches, so someone looking for the brand can click the fake instead of the real ad. That can make brand campaigns look weaker than they are, with nothing in the ad reports to say why.
 
 This demo doesn't measure that effect. The [calculator](#lost-traffic) below gives a rough way to size it.
+
+## Real examples
+
+These three ads were in Google's public [Ads Transparency Center](https://adstransparency.google.com/) on December 24, 2026. They use the name of Kraken, a crypto exchange, and **look like impersonation**:
+
+- They show a real kraken.com address, but they're listed under individuals' names. Kraken's own ads there are listed under its company, Payward Inc.
+- They push people to call a support number. Kraken [doesn't publish one](https://support.kraken.com/articles/115013099227-how-to-contact-kraken-phone-support), and says to treat any you find online as possible phishing.
+
+That isn't proof. We didn't click them, Google doesn't show where they lead, and an affiliate or agency could be behind them. The names are covered for that reason. This project isn't connected to Kraken.
+
+![A search ad titled "Kraken Support Number - Reach Kraken by Phone", showing support.kraken.com, last shown December 24, 2026](docs/real_ad_1.png)
+
+![A search ad titled "Official Number - Kraken Support Number", showing support.kraken.com, last shown December 22, 2026](docs/real_ad_2.png)
+
+![A search ad titled "Kraken.com - 24/7 Support", showing www.kraken.com, with links reading "Kraken.com phone number" and "Press Call Us Now"](docs/real_ad_3.png)
+
+The third was last shown on December 16, 2026.
+
+**Checking the address isn't enough, because the address can be real.** The first version of this tool would have left all three alone. It now also checks who paid for the ad, and sends all three to a person.
 
 ## How it works
 
