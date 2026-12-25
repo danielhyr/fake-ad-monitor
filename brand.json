@@ -3,5 +3,6 @@
  "domains": ["sampleexchange.example"],
  "advertisers": ["Sample Exchange Inc", "Bright Media Agency", "Oakline Digital"],
  "known_sites": [],
+ "searches": ["sample exchange", "sample exchange login", "sample exchange support"],
  "model_url": "http://127.0.0.1:8765/v1/systemone"
 }

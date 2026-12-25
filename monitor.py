@@ -179,6 +179,7 @@ def review(ads, res, drafts, brand):
         out += ["", f"## {title} ({len(group)})"]
         for a in group:
             out += ["", f"**{a['headline']}** ({a['id']})", "", f"- Goes to: {a['final_domain']}", f"- Why: {by[a['id']]['reason']}"]
+            out += [f"- {label}: {a[k]}" for k, label in (("last_shown", "Last shown"), ("link", "See it in the ad library")) if a.get(k)]
             if a["id"] in drafts:
                 out += ["", "```text", drafts[a["id"]].replace("```", ""), "```"]
     return "\n".join(out) + "\n"

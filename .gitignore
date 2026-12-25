@@ -2,4 +2,6 @@ __pycache__/
 .DS_Store
 my_ads.json
 results/my_ads*
+found_ads*.json
+results/found_ads*
 results/*.md
