@@ -83,7 +83,7 @@ def tell(title, text, page=None):
             subprocess.run(["open", page], capture_output=True)
 
 
-def run(brand, sources=collect.SOURCES, limit=400, gather=collect.collect, open_page=True):
+def run(brand, sources=collect.SOURCES, limit=2500, gather=collect.collect, open_page=True):
     now = datetime.datetime.now()
     folder = name = os.path.join(RUNS, now.strftime("%Y-%m-%d_%H%M%S")); k = 1
     while os.path.exists(folder):
@@ -149,7 +149,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--daily", metavar="TIME"); g.add_argument("--weekly", metavar="TIME"); g.add_argument("--off", action="store_true")
-    ap.add_argument("--from", dest="source", choices=("all", *collect.SOURCES), default="all"); ap.add_argument("--limit", type=int, default=400)
+    ap.add_argument("--from", dest="source", choices=("all", *collect.SOURCES), default="all"); ap.add_argument("--limit", type=int, default=2500)
     a = ap.parse_args()
     if a.off:
         subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{LABEL}"], capture_output=True)

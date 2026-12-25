@@ -118,7 +118,7 @@ def from_meta(brand, limit, seen=(), get=get_json, token=None):
 
 def parse_text_ad(text):
     """Turns the words of a search ad into its parts: name, address, headline, then the rest."""
-    lines = [l.strip() for l in text.replace("\u200b", "").splitlines() if l.strip() and l.strip() not in ("Sponsored", "Ad", "·")]
+    lines = [l.strip() for l in re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", text).splitlines() if l.strip() and l.strip() not in ("Sponsored", "Ad", "·")]
     found = [i for i, l in enumerate(lines[:3]) if ADDRESS.match(l)]
     at = next((i for i in found if "/" in lines[i]), found[-1] if found else None)
     if at is None or at + 1 >= len(lines):
@@ -138,22 +138,33 @@ def check_open(page):
 
 LIST = """() => [...document.querySelectorAll('creative-preview')].map(c => ({
   link: (c.querySelector('a') || {}).href || '',
-  advertiser: (c.innerText.split('\\n').map(s => s.trim()).filter(s => s && !['videocam', 'Verified', 'hide_image'].includes(s) && !s.startsWith('Sorry, we')).pop() || '')}))"""
+  advertiser: ((c.querySelector('.advertiser-name') || {}).innerText || '').trim()}))"""
 
 
-def read_google_ad(page, link, picture=None):
-    page.goto(link, wait_until="domcontentloaded"); page.wait_for_timeout(6000); check_open(page)
+def read_google_ad(page, link, picture=None, tries=2):
+    page.goto(link + "&hl=en", wait_until="domcontentloaded"); page.wait_for_timeout(6000); check_open(page)
+    found = {}
+    for _ in range(8):  # some ads take a while to appear
+        for f in page.frames[1:]:
+            try:
+                # Hidden frames, and the strip of previews below, hold other ads by the same advertiser.
+                box = f.frame_element()
+                ad = box.is_visible() and not box.evaluate("e => !!e.closest('creative-preview')") and parse_text_ad(f.locator("body").inner_text(timeout=2000))
+            except Exception:
+                continue  # empty or helper frames
+            if ad:
+                found = ad; break
+        if not found and page.locator("img[src*='/simgad/']:not(creative-preview img):visible").count():
+            found = dict(headline="This ad is an image, so the script can't read its words")
+        if found:
+            break
+        page.wait_for_timeout(1000)
+    if not found and tries > 1:  # and some only appear when the page is loaded again
+        page.wait_for_timeout(2000)
+        return read_google_ad(page, link, picture, tries - 1)
     details = page.locator("body").inner_text()
     if picture:
         page.screenshot(path=picture)
-    found = {}
-    for f in page.frames[1:]:
-        try:
-            ad = parse_text_ad(f.locator("body").inner_text(timeout=2000))
-        except Exception:
-            continue  # empty or helper frames
-        if ad:
-            found = ad; break
     grab = lambda label: (re.search(label + r":\s*(.+)", details) or [None, ""])[1].strip()
     return found, grab("Last shown"), grab("Ad funded by")
 
@@ -172,14 +183,18 @@ def from_google(brand, limit, seen=(), show=False, pictures=None):
         page = browser.new_page()
         try:
             for site in brand["domains"]:
-                page.goto(f"{GOOGLE}/?region=anywhere&domain={site}", wait_until="domcontentloaded"); page.wait_for_timeout(5000); check_open(page)
+                page.goto(f"{GOOGLE}/?region=anywhere&hl=en&domain={site}", wait_until="domcontentloaded"); page.wait_for_timeout(5000); check_open(page)
                 more = page.get_by_text("See all ads", exact=True)
                 if more.count():
                     more.first.click(); page.wait_for_timeout(2500)
                 rows, same = [], 0
-                while len(rows) < limit and same < 3:
-                    page.evaluate("scrollTo(0, document.body.scrollHeight)"); page.wait_for_timeout(1500)
+                while len(rows) < limit and same < 6:
+                    page.evaluate("scrollBy(0, -800)"); page.wait_for_timeout(300); page.evaluate("scrollTo(0, document.body.scrollHeight)"); page.wait_for_timeout(1500)
                     new = page.evaluate(LIST); same = same + 1 if len(new) == len(rows) else 0; rows = new
+                if rows and not any(r["advertiser"] for r in rows):
+                    raise Blocked("the page has changed, so the script can't read who paid for each ad")
+                if len(rows) >= limit:
+                    print(f"  stopped at the limit of {limit} ads; there may be more (see --limit)", flush=True)
                 read += len(rows)
                 others = [r for r in rows if r["link"] and not approved(r["advertiser"], brand)]
                 new = [r for r in others if google_id(r["link"]) not in seen]
@@ -200,7 +215,7 @@ def from_google(brand, limit, seen=(), show=False, pictures=None):
     return ads, dict(read=read, ours=ours), problem
 
 
-def collect(brand, sources=SOURCES, limit=400, seen=(), show=False, pictures=None):
+def collect(brand, sources=SOURCES, limit=2500, seen=(), show=False, pictures=None):
     """Returns the ads to check and what happened at each source."""
     ads, report = [], []
     for s in sources:
@@ -227,7 +242,7 @@ def load_brand():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="source", choices=("all", *SOURCES), default="all")
-    ap.add_argument("--limit", type=int, default=400, help="how many ads to read per site or search")
+    ap.add_argument("--limit", type=int, default=2500, help="the most ads to read per site or search")
     ap.add_argument("--show", action="store_true", help="show the browser window while it works")
     ap.add_argument("--out", default=os.path.join(HERE, "found_ads.json"))
     a = ap.parse_args()
