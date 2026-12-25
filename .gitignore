@@ -5,3 +5,5 @@ results/my_ads*
 found_ads*.json
 results/found_ads*
 results/*.md
+meta_token.txt
+runs/

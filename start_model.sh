@@ -12,7 +12,7 @@ fi
 cd "$DIR"
 [ -d .venv ] || "$PY" -m venv .venv
 . .venv/bin/activate
-pip install -q -e ".[serve,mlx]"
+[ -f .model-ready ] || pip install -q -e ".[serve,mlx]"
 [ -f .model-ready ] || { python scripts/download_model.py --model 4b && hf download mohit67890/imajev-4b --revision 27d4e54fc11efeea2ea4d10e910643440d2333b5 --include "mlx/*" --include "calibration*.json" --local-dir adapters/imajev-4b && touch .model-ready; }
 echo "Serving on http://127.0.0.1:8765 . Leave this window open."
 PYTHONPATH=src:scripts exec python scripts/playground/server.py --backend mlx --model-bundle artifacts/model-qwen4b.json \

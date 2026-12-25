@@ -1,5 +1,6 @@
 """Checks the collector without going online."""
 import unittest
+from unittest import mock
 import collect
 
 BRAND = {"name": "Sample Exchange", "domains": ["sampleexchange.example"], "advertisers": ["Sample Exchange Inc"], "searches": ["sample exchange"]}
@@ -32,6 +33,20 @@ class T(unittest.TestCase):
             return {"value": [row(i, "Shop", f"s{i}.example") for i in range(24)]}
         ads, n, problem = collect.from_microsoft(BRAND, 72, get=get, pause=0)
         self.assertEqual((len(ads), len(calls)), (24, 2)); self.assertIn("429", problem)
+
+    def test_ads_from_earlier_runs_are_skipped(self):
+        rows = [row(1, "Shop", "shop.example"), row(2, "Shop", "shop.example", "Other"), row(3, "Shop", "shop.example", "Third")]
+        ads, _, _ = collect.from_microsoft(BRAND, 24, seen={"microsoft-1"}, get=lambda url: {"value": rows}, pause=0)
+        self.assertEqual([(a["id"], a["same_as"]) for a in ads], [("microsoft-2", ["microsoft-2", "microsoft-3"])])
+
+    def test_meta_ads(self):
+        pages = [{"data": [{"id": "1", "page_name": "Free Coins", "ad_creative_link_titles": ["Claim"], "ad_creative_bodies": ["Now"], "ad_creative_link_captions": ["claim.example"]}], "paging": {"next": "more"}},
+                 {"data": [{"id": "2", "page_name": "Chat Desk", "ad_creative_bodies": ["Message us"]}, {"id": "3", "page_name": "Sample Exchange Inc", "ad_creative_link_captions": ["sampleexchange.example"]}]}]
+        ads, n, problem = collect.from_meta(BRAND, 200, get=lambda url: pages.pop(0), token="t")
+        self.assertEqual([(a["id"], a["headline"], a["final_domain"]) for a in ads], [("meta-1", "Claim", "claim.example"), ("meta-2", "Message us", "no-website")])
+        self.assertEqual((n, problem), (dict(read=3, ours=1), None)); self.assertNotIn("access_token", str(ads))
+        with mock.patch.object(collect, "meta_token", lambda: ""):
+            self.assertIn("token", collect.collect(BRAND, ("meta",))[1][0]["off"])
 
 
 if __name__ == "__main__":
